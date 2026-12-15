@@ -1,0 +1,29 @@
+# Local credentials and configuration
+token.txt
+token.txt.*
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.session
+*.session-journal
+
+# Python, IDEs and local state
+.venv/
+venv/
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+*.db
+*.sqlite*
+.DS_Store
+Thumbs.db
+
+# Retired tunnel helpers kept only on the original workstation
+/tunnel.py
+/tunnel_hosts
+/setup_menu.py
