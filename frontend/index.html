@@ -192,9 +192,107 @@ main,main:not(.lobby){padding-bottom:calc(105px + env(safe-area-inset-bottom))}
 #game #board .legal:after{z-index:2}
 @media(max-height:680px){#hub .arena{min-height:125px;padding:12px}#hub .heading{margin-top:12px}.totals{margin:8px 0 12px}.totals div{padding:10px}.gamebar{margin:8px 0}#game #board{max-width:max(225px,calc(100svh - 311px - env(safe-area-inset-bottom)))}#game #status{margin:4px 0}#answer{padding:7px}nav button{padding:7px 0}}
 
+/* Education and lesson enquiries */
+.channel,.infoLine,#book,.links{display:flex;align-items:center;gap:8px}
+.channel,.links a{color:#ecdafe;text-decoration:none;background:#ffffff0b;border:1px solid #ffffff20;border-radius:12px;padding:9px 11px;font-size:14px;font-weight:600}
+.channel svg{width:17px;height:17px}
+#home .arena{padding:21px 18px;min-height:0}
+#home .arena h1{font-size:clamp(29px,8.5vw,39px);margin:11px 0}
+#home .horse{width:53%;right:-2%}
+#home .eyebrow{letter-spacing:1.35px;font-size:11px}
+.price{font-weight:550;font-size:15px}.price span{color:#e2a5ff}
+#book{margin-top:16px;padding:11px 16px}
+#book svg{width:18px;height:18px}
+#home .heading,#study .heading{margin:20px 0 11px}
+#practice{padding:14px;gap:12px}
+#practice .mini{width:52px;height:52px;background-size:26px 26px}
+.go{font-size:13px;font-weight:600;color:#e3c3ff}
+#count{margin:5px 0 0}
+.shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.shortcuts button,.coach,.calendar,.notice,#courses button{background:linear-gradient(120deg,#302047ed,#1c132df5);border:1px solid #c69bff36;border-radius:18px;text-align:left;padding:15px}
+.shortcuts svg{display:block;color:#ce99ff;margin-bottom:9px}
+.shortcuts button+button svg{color:#8ce3d6}
+.shortcuts small,summary small,#courses small{display:block;margin-top:4px;font-size:13px;font-weight:450;color:#cfc0e2}
+summary{display:flex;align-items:center;gap:11px;font-weight:650;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:#e1b8ff;margin-left:auto;font-size:20px}
+details[open] summary:after{content:'−'}
+.badge{flex:none;display:grid;place-items:center;background:linear-gradient(150deg,#b77cff,#491497);width:45px;height:45px;border-radius:50%;font-size:30px}
+.coach p,.notice,.note,#comment{font-size:14px;line-height:1.5;color:#dbd1e8}
+.links{flex-wrap:wrap}
+#study,#booking,#lesson{margin-top:24px}
+#study h1,#booking h1{margin:6px 0 12px}
+#courses button{width:100%;margin-top:12px;display:flex;align-items:center;gap:16px}
+#courses b{font-size:22px;color:#ce90ff}
+#courses small{font-family:monospace;font-size:14px}
+#diagram{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border-radius:14px;overflow:hidden;max-width:max(245px,calc(100svh - 405px));margin:auto}
+#diagram div{position:relative;background:#e6dcfc;color:#64488d}
+#diagram .night{background:#8262ac;color:#f6eeff}
+#diagram .glow{background:#cb8bff;box-shadow:inset 0 0 0 2px #e1c4ff}
+#lesson .heading,.month{display:flex;align-items:center;justify-content:space-between}
+#lesson .heading{margin:14px 0 5px}
+#comment{min-height:64px;margin:6px 0 14px}
+#lesson h2{margin:13px 0;font-size:21px}
+#allCourses{padding:8px 13px;font-size:14px}
+.infoLine{color:#dcacff;font-weight:600}
+.calendar{padding:12px}
+.month strong{text-transform:capitalize;font-size:17px}
+.month button{padding:1px;width:36px;font-size:23px}
+#dates,#hours{display:grid;gap:4px;grid-template-columns:repeat(7,1fr);text-align:center}
+#dates small{padding:10px 0 4px;color:#c1b2d8}
+#dates button,#hours button{background:#ffffff08;padding:8px 0;border-radius:10px;font-size:14px;border:1px solid transparent}
+#dates button:disabled,#hours button:disabled{background:transparent;color:#897a9f}
+#dates button[aria-pressed=true],#hours button[aria-pressed=true]{background:linear-gradient(125deg,#aa5ceb,#692bd0);border-color:#ce95ff}
+#hours{grid-template-columns:repeat(5,1fr);gap:6px}
+#hours button{background:#261b39;border-color:#bf97ff40}
+#contact{width:100%}#contact:disabled{background:#291e3c;box-shadow:none;border-color:#ffffff12;color:#af9fc8}
+#selection{margin:12px 0}
+nav button{min-width:0;font-size:clamp(10px,2.95vw,12px);letter-spacing:-.15px}
+@media(max-height:700px),(max-width:355px){
+#home .arena{padding:14px}#home .arena h1{font-size:28px;margin:8px 0}
+#book{margin-top:10px;padding:9px 12px}
+#home .heading{margin:13px 0 8px}
+.shortcuts button,.coach,#practice{padding:11px}
+.shortcuts svg{margin-bottom:5px}
+#home .eyebrow{font-size:10px}
+#practice .mini{width:44px;height:44px;background-size:22px 22px}
+.shortcuts small,summary small{font-size:12px}
+#study,#booking,#lesson{margin-top:15px}
+}
+@media(max-width:355px){.go{display:none}.channel{padding:9px}.channel svg{display:none}.shortcuts button{font-size:14px}.shortcuts small{font-size:11px}#hours button{font-size:13px}#dates button{font-size:13px}}
+
+#home .heading{margin:15px 0 9px}
+#home .arena{padding:17px}
+#home .shortcuts button{padding:12px 14px}
+#home .shortcuts svg{margin:0 8px 0 0;vertical-align:-5px}
+#home .shortcuts small{margin-top:7px}
+.coach{padding:12px}
+#practice{padding:12px}
+#home .coach p{margin:13px 0}
+#lesson h2{margin:9px 0}
+#lesson{margin-top:13px}
+#lesson footer button{padding:12px 0}
+#booking .heading{margin-top:17px}
+#booking .calendar{padding:10px}
+#booking #dates button{padding:6px 0}
+#selection{color:#e1c4ff}
+nav{background:#170f24}
+@media(max-height:740px){
+#home{margin-top:12px}
+#home .arena{padding:14px}
+#home .arena h1{margin:7px 0}
+#book{margin-top:11px}
+#home .heading{margin:12px 0 8px}
+#home .coach{padding:10px}
+#booking{margin-top:15px}
+#booking .note{margin:8px 0}
+#booking .heading{margin:12px 0 8px}
+}
+@media(max-width:365px){#home .shortcuts button{padding:12px 8px;font-size:14px}}
+
 </style></head>
 <body><main><div id="sky" aria-hidden="true"></div>
-<header><strong>Diowed <em>Chess</em></strong><button id="audio"></button><button id="list">К задачам</button><button id="settings" disabled aria-label="Настройки — скоро"><svg class="ui setting" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H13M17 6H20M4 12H7M11 12H20M4 18H13M17 18H20M17 6A2 2 0 1 1 13 6A2 2 0 1 1 17 6M11 12A2 2 0 1 1 7 12A2 2 0 1 1 11 12M17 18A2 2 0 1 1 13 18A2 2 0 1 1 17 18"/></svg></button></header>
+<header><strong>Diowed <em>Chess</em></strong><button id="audio"></button><button id="list">К задачам</button><a class="channel" href="https://t.me/diowed_chess" target="_blank" rel="noopener"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11 21 4 17 20 10 15 16 9 8 14Z"/></svg>Канал</a></header>
 <div id="home">
 <div class="arena">
 <div class="floor"></div><svg class="horse" viewBox="0 0 140 140" aria-hidden="true">
@@ -210,39 +308,70 @@ main,main:not(.lobby){padding-bottom:calc(105px + env(safe-area-inset-bottom))}
 <path fill="#f3c7ff" d="M42 43L53 38 47 45Z"/>
 <path d="M35 102H104L107 109H31Z M34 109H104L114 119V124H22V119Z M22 119H114"/>
 </g><path fill="#ffebff" d="M18 29l2 7 7 2-7 2-2 7-2-7-7-2 7-2zM118 36l1 5 5 1-5 1-1 5-1-5-5-1 5-1z"/></svg>
-<div class="eyebrow"><svg class="ui bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 4 14H11L10 22 20 10H13Z"/></svg> БЫСТРАЯ ИГРА</div>
-<h1>Играть<br>онлайн</h1>
-<div class="soon">Скоро</div>
+<div class="eyebrow">ЯНДЕКС ТЕЛЕМОСТ</div>
+<h1>Занятия<br>с Ильёй</h1>
+<div class="price">60 минут <span>·</span> 500 ₽</div>
+<button id="book" class="primary"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5H20Q21 5 21 7V20H3V7Q3 5 4 5ZM3 10H21M8 3V7M16 3V7M7 14H9M12 14H14M7 17H9"/></svg>Записаться</button>
 </div>
-<div class="heading">Режимы игры</div>
-<div class="modes">
-<div><span><svg class="ui bot" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7H19Q21 7 21 10V17Q21 20 18 20H6Q3 20 3 17V10Q3 7 5 7ZM12 7V3M11 3H13M8 12V14M16 12V14M1 12V15M23 12V15"/></svg></span><small>Скоро</small><h3>С компьютером</h3></div>
-<div><span><svg class="ui friends" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 8A4 4 0 1 1 5 8A4 4 0 1 1 13 8ZM2 20V18C2 12 16 12 16 18V20M17 5Q22 8 17 11M19 14Q23 15 22 20"/></svg></span><small>Скоро</small><h3>С другом</h3></div>
-</div>
-<div class="heading">Тренировка</div>
+<div class="heading">Моё обучение</div>
 <button id="practice">
 <span class="mini"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16 L14 32 L12 38 Q11 41 14 41 H34 Q37 41 36 38 L34 32 L40 16 L30 25 L24 10 L18 25 Z M14 32 Q24 29 34 32 M13 36 Q24 33 35 36 M5 14 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 Z M21 8 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 Z M37 14 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 Z" fill="#fffaff" stroke="#1b0e2e" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
 <span class="details">Шахматные задачи<small id="count"></small><span id="meter"></span></span>
-<svg class="ui arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12H19M13 6L19 12 13 18"/></svg></button>
+<span class="go">К доске</span></button>
+<div class="shortcuts">
+<button id="openings"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>Дебюты<small>Разбор по ходам</small></button>
+<button id="statsLink"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19V14M12 19V9M19 19V4"/></svg>Прогресс<small id="quickStat">Мои результаты</small></button>
+</div>
+<div class="heading">Мой тренер</div>
+<details class="coach"><summary><span class="badge">♞</span><span>Илья Драбкин<small>Diowed · Более 10 лет в шахматах</small></span></summary>
+<p>Индивидуальные занятия в Яндекс Телемосте. Время встречи и оплату переводом на карту согласуйте с Ильёй в Telegram.</p>
+<div class="links"><a href="https://t.me/diowed">Написать</a><a href="https://ratings.fide.com/profile/34244697">FIDE</a><a href="https://www.chess.com/member/diowed_d">Chess.com</a></div>
+</details></div>
+<div id="study" hidden>
+<div class="eyebrow">ОБУЧЕНИЕ</div><h1>Первые ходы</h1>
+<div id="courses"></div>
+<div class="heading">Домашние задания</div>
+<p class="notice">Здесь появятся задания от Ильи, когда будет подключён кабинет тренера.</p>
+</div>
+<div id="lesson" hidden>
+<button id="allCourses">Все дебюты</button><h2 id="lessonName"></h2>
+<div id="diagram" role="img"></div>
+<div class="heading"><span id="notation"></span><small id="lessonStep"></small></div>
+<p id="comment" aria-live="polite"></p>
+<footer><button id="backStep">Назад</button><button id="forwardStep" class="primary">Далее</button></footer>
+</div>
+<div id="booking" hidden>
+<div class="eyebrow">ЯНДЕКС ТЕЛЕМОСТ</div><h1>Запись к Илье</h1>
+<div class="infoLine"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3A9 9 0 1 1 11.99 3M12 7V12L16 14"/></svg>60 минут · 500 ₽ · UTC+4</div>
+<p class="note">Выберите желаемое время с 12:00 до 22:00. Свободные часы уточнит Илья.</p>
+<div class="calendar">
+<div class="month"><button id="prevMonth" aria-label="Предыдущий месяц">‹</button><strong id="monthName"></strong><button id="nextMonth" aria-label="Следующий месяц">›</button></div>
+<div id="dates"></div></div>
+<div class="heading">Начало занятия <small>UTC+4</small></div>
+<div id="hours"></div>
+<p id="selection" class="note" role="status"></p>
+<button class="primary" id="contact">Написать Илье</button>
+<p class="footnote">В Telegram откроется черновик. Отправьте его и дождитесь подтверждения тренера.</p>
 </div>
 <div id="player" hidden>
 <div class="identity">
 <div id="portrait"><span id="initials">♞</span><img hidden id="face" alt="" referrerpolicy="no-referrer"></div>
 <div class="bio"><small>МОЙ ПРОФИЛЬ</small><h2 id="nick" dir="auto">Гость</h2><span id="realname" dir="auto"></span></div>
 </div>
-<div class="heading">Рейтинги <small>Diowed Chess</small></div>
-<div class="formats">
-<div><svg class="ui" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M12 8v5l3 2M10 1h4M12 1v3"/></svg>Рапид<strong>—</strong><small>Нет партий</small></div>
-<div><svg class="ui" viewBox="0 0 24 24"><path d="M14 2 4 14H11L10 22 20 10H13Z"/></svg>Блиц<strong>—</strong><small>Нет партий</small></div>
-<div><svg class="ui" viewBox="0 0 24 24"><path d="M7 12l6-6q3-3 8-3 0 5-3 8l-6 6zM4 15l-2 2m5 1-4 4m7-1-1 1M11 8l5 5"/></svg>Пуля<strong>—</strong><small>Нет партий</small></div>
-</div>
 <div class="heading">Мои тренировки</div>
 <div class="workout">
 <div class="summary"><div id="dial"><strong id="percent"></strong></div><div><h3>Шахматные задачи</h3><small id="solved"></small></div></div>
-<div class="metrics"><div><strong id="moves"></strong>Ходов</div><div><strong id="accuracy"></strong>Точность</div><div><strong id="streak"></strong>Дней подряд</div></div>
+<div class="metrics"><div><strong id="moves"></strong>Попыток</div><div><strong id="accuracy"></strong>Точность</div><div><strong id="streak"></strong>Дней подряд</div></div>
 <button class="primary" id="resume"></button>
 </div>
-<p class="footnote">Статистика на этом устройстве. Точность — доля верных ходов в задачах с момента появления профиля.</p>
+<p class="footnote">Прогресс хранится на этом устройстве. Попытки — ваши ходы в задачах. Точность показывает долю верных ходов.</p>
+<div class="heading">Chess.com <small>Скоро</small></div>
+<div class="formats">
+<div><svg class="ui" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M12 8v5l3 2M10 1h4M12 1v3"/></svg>Рапид<strong>—</strong><small>Нет данных</small></div>
+<div><svg class="ui" viewBox="0 0 24 24"><path d="M14 2 4 14H11L10 22 20 10H13Z"/></svg>Блиц<strong>—</strong><small>Нет данных</small></div>
+<div><svg class="ui" viewBox="0 0 24 24"><path d="M7 12l6-6q3-3 8-3 0 5-3 8l-6 6zM4 15l-2 2m5 1-4 4m7-1-1 1M11 8l5 5"/></svg>Пуля<strong>—</strong><small>Нет данных</small></div>
+</div>
+<p class="footnote">Подключение профиля Chess.com появится в одном из следующих обновлений.</p>
 </div><div id="training" hidden>
 <div id="hub">
 <div class="arena"><svg class="horse" viewBox="0 0 140 140" aria-hidden="true">
@@ -272,9 +401,10 @@ main,main:not(.lobby){padding-bottom:calc(105px + env(safe-area-inset-bottom))}
 <dialog id="promotion"><h3>Выберите фигуру</h3><div></div><button id="cancel">Отмена</button></dialog>
 </div></div><nav aria-label="Разделы"><button id="homeTab" aria-current="page"><svg class="ui home" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3 21 10V20H15V14H9V20H3Z"/></svg>Главная</button>
 <button id="puzzleTab"><svg class="ui tasks" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3H21V21H3ZM3 12H21M12 3V21M3 3H12V12H3ZM12 12H21V21H12Z"/></svg>Задачи</button>
-<button disabled title="Скоро"><svg class="ui cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9A6 6 0 0 1 6 9ZM6 5H2V7Q2 12 7 12M18 5H22V7Q22 12 17 12M12 15V20M7 21H17"/></svg>Рейтинг</button>
+<button id="studyTab"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>Обучение</button>
+<button id="bookingTab"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5H20Q21 5 21 7V20H3V7Q3 5 4 5ZM3 10H21M8 3V7M16 3V7M7 14H9M12 14H14M7 17H9"/></svg>Запись</button>
 <button id="profileTab"><svg class="ui profile" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7ZM4 21V19A8 6 0 0 1 20 19V21Z"/></svg>Профиль</button>
-<span id="build">Pre-Release v0.1.6</span></nav></main>
+<span id="build">Pre-Release v0.1.7</span></nav></main>
 <script>/*
 Copyright (c) 2025, Jeff Hlywa (jhlywa@gmail.com)
 All rights reserved.
@@ -3896,6 +4026,7 @@ function updateStats(){
  $('wins').textContent=done.size;
  $('misses').textContent=pending.size;
  $('count').textContent=summary();
+ $('quickStat').textContent='Решено задач: '+done.size;
  $('meter').hidden=true;
  $('score').textContent=summary();
  $('continue').hidden=!active;
@@ -4062,23 +4193,112 @@ function draw(){
  }
 }
 
+let currentPage='home';
+const tabs={home:'homeTab',training:'puzzleTab',study:'studyTab',lesson:'studyTab',booking:'bookingTab',player:'profileTab'};
 function openPage(page,animate=true){
- const profile=page==='profile',training=page===true;
- $('player').hidden=!profile;
- if(profile)renderProfile();
-
+ currentPage=page===true?'training':page===false?'home':page==='profile'?'player':page;
  drop(null,true);
- $('home').hidden=training||profile;
- $('training').hidden=!training;
- $('settings').hidden=training||profile;
- $('list').hidden=!training||$('game').hidden;
- document.querySelector('main').classList.toggle('lobby',!training);
+ for(const id of Object.keys(tabs))$(id).hidden=id!==currentPage;
+ if(currentPage==='player')renderProfile();
+ if(currentPage==='booking')showCalendar();
+ $('list').hidden=currentPage!=='training'||$('game').hidden;
+ document.querySelector('main').classList.toggle('lobby',currentPage!=='training');
  document.querySelectorAll('nav [aria-current]').forEach(el=>el.removeAttribute('aria-current'));
- $(profile?'profileTab':training?'puzzleTab':'homeTab').setAttribute('aria-current','page');
+ $(tabs[currentPage]).setAttribute('aria-current','page');
  updateStats();
  window.scrollTo(0,0);
- if(animate&&!reduced.matches)$(profile?'player':training?'training':'home').animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:195})
+ if(animate&&!reduced.matches)$(currentPage).animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:195})
 }
+$('studyTab').onclick=$('openings').onclick=$('allCourses').onclick=()=>openPage('study');
+$('bookingTab').onclick=$('book').onclick=()=>openPage('booking');
+$('statsLink').onclick=()=>openPage('player');
+function telegram(url){
+ const app=window.Telegram?.WebApp;
+ if(app?.initData&&app.openTelegramLink)app.openTelegramLink(url);
+ else location.href=url
+}
+document.querySelectorAll('a[href^="https://t.me/"]').forEach(a=>a.onclick=e=>{e.preventDefault();telegram(a.href)});
+document.querySelectorAll('.links a').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
+// Calendar dates are expressed in the coach's fixed UTC+4 offset.
+const HOUR=3600000,DAY=24*HOUR,nowCoach=()=>Date.now()+4*HOUR;
+const dateText=(ms,options)=>new Date(ms).toLocaleDateString('ru-RU',{...options,timeZone:'UTC'});
+const fullDate=ms=>dateText(ms,{day:'numeric',month:'long',year:'numeric'});
+const startMonth=(ms,shift=0)=>{const d=new Date(ms);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+shift,1)};
+let chosenDate=0,chosenHour=null,month=0;
+function chooseButton(label,action,disabled,selected){
+ const b=document.createElement('button');b.textContent=label;b.disabled=disabled;
+ b.setAttribute('aria-pressed',String(selected));b.onclick=action;return b
+}
+function showCalendar(){
+ const now=nowCoach(),first=Math.floor((now+3*HOUR)/DAY)*DAY;
+ if(chosenDate<first){chosenDate=first;chosenHour=null}
+ if(month<startMonth(first))month=startMonth(first);
+ $('monthName').textContent=dateText(month,{month:'long',year:'numeric'});
+ $('prevMonth').disabled=month<=startMonth(first);
+ $('nextMonth').disabled=month>=startMonth(first,11);
+ const grid=$('dates');grid.replaceChildren();
+ for(const name of ['Пн','Вт','Ср','Чт','Пт','Сб','Вс']){
+  const label=document.createElement('small');label.textContent=name;grid.append(label)
+ }
+ for(let day=month;day<startMonth(month,1);day+=DAY){
+  const button=chooseButton(new Date(day).getUTCDate(),()=>{chosenDate=day;chosenHour=null;showCalendar()},day<first,day===chosenDate);
+  if(day===month)button.style.gridColumnStart=(new Date(day).getUTCDay()+6)%7+1;
+  button.setAttribute('aria-label',fullDate(day));grid.append(button)
+ }
+ if(chosenDate+chosenHour*HOUR<=now)chosenHour=null;
+ $('hours').replaceChildren();
+ for(let hour=12;hour<=21;hour++){
+  $('hours').append(chooseButton(hour+':00',()=>{chosenHour=hour;showCalendar();document.getElementById("contact").scrollIntoView({block:"center",behavior:reduced.matches?"auto":"smooth"})},chosenDate+hour*HOUR<=now,chosenHour===hour))
+ }
+ $('selection').textContent=fullDate(chosenDate)+(chosenHour?' · '+chosenHour+':00–'+(chosenHour+1)+':00':' · Выберите время');
+ $('contact').disabled=!chosenHour
+}
+function changeMonth(offset){
+ month=startMonth(month,offset);chosenDate=month;chosenHour=null;showCalendar()
+}
+$('prevMonth').onclick=()=>changeMonth(-1);
+$('nextMonth').onclick=()=>changeMonth(1);
+$('contact').onclick=()=>{
+ showCalendar();if(!chosenHour)return;
+ const msg='Илья, здравствуйте! Можно записаться на занятие '+fullDate(chosenDate)+' с '+chosenHour+':00 до '+(chosenHour+1)+':00 (UTC+4)?';
+ telegram('https://t.me/diowed?text='+encodeURIComponent(msg))
+};
+const courses=[
+ ['Итальянская партия','e4 e5 Nf3 Nc6 Bc4',['Занимаем центр и открываем дорогу слону f1.','Чёрные тоже берут под контроль центр.','Конь нападает на пешку e5.','Чёрные защищают пешку конём.','Слон смотрит на f7. В начале партии эту пешку защищает только король.']],
+ ['Ферзевый гамбит','d4 d5 c4',['Пешка на d4 контролирует поле e5 и освобождает слона c1.','Чёрные ставят пешку в центр и контролируют e4.','Предлагаем пешку c4, чтобы отвлечь пешку d5 от центра.']],
+ ['Защита Каро — Канн','e4 c6 d4 d5',['Белые занимают центр королевской пешкой.','Чёрные готовят ход d5. Пешка c6 будет защищать поле d5.','Белые создают сильный пешечный центр.','Чёрные атакуют пешку e4, оставляя открытой диагональ для слона c8.']]
+];
+let courseIndex=0,lessonPly=0;
+function showLesson(){
+ const [name,line,comments]=courses[courseIndex],moves=line.split(' ');
+ const game=new Chess();let played;
+ for(const move of moves.slice(0,lessonPly+1))played=game.move(move);
+ $('lessonName').textContent=name;
+ $('lessonStep').textContent='Шаг '+(lessonPly+1)+' из '+moves.length;
+ $('notation').textContent=(Math.floor(lessonPly/2)+1)+(lessonPly%2?'... ':'. ')+played.san;
+ $('comment').textContent=comments[lessonPly];
+ $('backStep').disabled=lessonPly===0;
+ $('forwardStep').textContent=lessonPly+1===moves.length?'К дебютам':'Далее';
+ const diagram=$('diagram');diagram.replaceChildren();diagram.setAttribute('aria-label','Позиция после '+moves.slice(0,lessonPly+1).join(' '));
+ for(let j=0;j<64;j++){
+  const x=j%8,y=j>>3,s='abcdefgh'[x]+(8-y),p=game.get(s),square=document.createElement('div');
+  square.className=[(x+y)%2?'night':'',s===played.to||s===played.from?'glow':''].join(' ');
+  square.innerHTML=(x?'':'<sup>'+s[1]+'</sup>')+(y===7?'<sub>'+s[0]+'</sub>':'')+(p?'<svg viewBox="0 0 48 48"><path d="'+paths[p.type.toUpperCase()]+'" fill="'+(p.color==='w'?'#fffbff':'#36254a')+'" stroke="#110a21" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/></svg>':'');
+  diagram.append(square)
+ }
+}
+courses.forEach(([name,line],i)=>{
+ const btn=document.createElement('button');
+ btn.innerHTML='<b>0'+(i+1)+'</b><span>'+name+'<small>'+line+'</small></span>';
+ btn.onclick=()=>{courseIndex=i;lessonPly=0;showLesson();openPage('lesson')};
+ $('courses').append(btn)
+});
+$('backStep').onclick=()=>{if(lessonPly>0)lessonPly--;showLesson()};
+$('forwardStep').onclick=()=>{
+ if(lessonPly+1===courses[courseIndex][2].length)return openPage('study');
+ lessonPly++;showLesson()
+};
+
 $('homeTab').onclick=()=>openPage(false);
 $('puzzleTab').onclick=()=>{hub();openPage(true)};
 $('practice').onclick=()=>{
@@ -4092,7 +4312,7 @@ function syncUser(){
  loadPlayer();
  if(old===storageKey)return;
  hub();
- openPage(!$('player').hidden?'profile':!$('training').hidden,false)
+ openPage(currentPage,false)
 }
 window.addEventListener('load',syncUser);
 document.querySelector('script[src*="telegram.org"]').addEventListener('load',syncUser);
