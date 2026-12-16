@@ -1,17 +1,39 @@
-WELCOME = """♟ Привет! Я Илья, в шахматах меня знают как Diowed.
+DESCRIPTION = """♟ Diowed Chess — шахматы с тренером Ильёй.
 
-Я играю в шахматы больше 10 лет и работаю тренером. Мой рейтинг FIDE в рапиде — около 1600.
+🧩 Решай задачи и изучай дебюты.
+📅 Выбирай удобное время для занятия.
 
-Хочешь позаниматься со мной?
-🕐 Одно занятие длится 60 минут и стоит 500 ₽.
+Нажми «Старт», чтобы познакомиться с Ильёй!"""
 
-📣 Мой Telegram-канал — https://t.me/diowed_chess
-♞ Мой профиль на Chess.com — https://www.chess.com/member/diowed_d
-🏆 Мой профиль FIDE — https://ratings.fide.com/profile/34244697
+WELCOME = """♟ Привет! Я Илья, шахматный тренер. В сети меня знают как Diowed.
 
-А пока попробуй поставить мат в один ход. Нажми «Открыть Diowed Chess» и перейди во вкладку «Задачи»."""
+Играю в шахматы больше 10 лет. Мой рейтинг FIDE в рапиде — около 1600.
 
-HELP = "/start — приветствие\n/help — список команд"
+🧩 В Diowed Chess можно решать шахматные задачи.
+
+📅 Хочешь заниматься со мной? Нажми «Записаться» на главной и выбери удобное время.
+60 минут · 500 ₽
+
+📣 Мой канал — https://t.me/diowed_chess
+♞ Chess.com — https://www.chess.com/member/diowed_d
+🏆 FIDE — https://ratings.fide.com/profile/34244697
+
+/start — показать приветствие ещё раз
+/help — связаться с поддержкой"""
+
+HELP = """🛠 Возникла проблема с ботом или приложением?
+
+Напиши разработчику в Telegram — @LADNO5163.
+Коротко опиши, что произошло, и по возможности приложи скриншот без личных данных.
+
+♟ По вопросам занятий пиши Илье — @diowed.
+
+/start — вернуться к приветствию"""
+
+COMMANDS = [
+    {"command": "start", "description": "Приветствие и вход в Diowed Chess"},
+    {"command": "help", "description": "Связаться с поддержкой"},
+]
 
 
 def get_reply(text: str, username: str) -> str | None:
@@ -21,9 +43,4 @@ def get_reply(text: str, username: str) -> str | None:
     command, _, target = parts[0].lower().partition("@")
     if target and target != username.lower():
         return None
-    if command == "/start":
-        return WELCOME
-    if command == "/help":
-        return HELP
-    return None
-
+    return {"/start": WELCOME, "/help": HELP}.get(command)

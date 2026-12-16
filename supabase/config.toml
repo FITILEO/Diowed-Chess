@@ -1,0 +1,2 @@
+[functions.telegram-profile]
+verify_jwt = false

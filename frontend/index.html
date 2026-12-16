@@ -54,7 +54,7 @@ small.turn:before{content:'';display:inline-block;width:10px;height:10px;border-
 #status.error{color:#ff97af}#status.success{color:#beffdc}
 footer{gap:10px}footer button{padding:15px 4px;font-size:14px}
 button.primary{color:white;background:linear-gradient(115deg,#ab60fa,#7134dc);border-color:#d2a3ff6b;box-shadow:0 6px 20px #892cff35,inset 0 1px #ffffff38}
-footer button:before,#list:before,#audio:before{content:'';width:18px;height:18px;display:inline-block;vertical-align:-4px;margin-right:7px;background:center/contain no-repeat var(--icon)}
+#hint:before,#next:before,#list:before,#audio:before{content:'';width:18px;height:18px;display:inline-block;vertical-align:-4px;margin-right:7px;background:center/contain no-repeat var(--icon)}
 #audio:before{margin:0}#audio{padding:9px}
 #sky{position:absolute;inset:0 -20px;overflow:hidden;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 32% 21% at 75% 23%,#ae49ff88,transparent)}
 #sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:#f9cfff;box-shadow:0 0 6px #f9aaff;animation:float 4s infinite alternate ease-in-out}
@@ -87,7 +87,7 @@ main.lobby{width:min(100%,480px)}
 #settings{padding:8px;display:grid;place-items:center}
 #settings[hidden],#training[hidden]{display:none}
 #home{margin-top:18px}
-.arena,.modes>div,#practice{position:relative;overflow:hidden;border:1px solid #b68bff36;border-radius:20px}
+.arena,.modes>div,#openings{position:relative;overflow:hidden;border:1px solid #b68bff36;border-radius:20px}
 .arena{isolation:isolate;padding:23px 20px;min-height:clamp(176px,26svh,228px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:radial-gradient(ellipse 52% 82% at 79% 59%,#e396ff 0%,#8d38de87 45%,transparent 86%),linear-gradient(114deg,#27123ff5,#381062ad 64%,#180a2b9c);border-color:#b883f775;box-shadow:0 6px 26px #7f23e022,inset 0 0 30px #a855ff22}
 .floor{position:absolute;inset:48% -55% -50% -40%;background:repeating-conic-gradient(#dbacff52 0 25%,#29095162 0 50%) 0 0/76px 76px;transform:perspective(140px) rotateX(56deg) rotateZ(-14deg);mask-image:linear-gradient(90deg,transparent 30%,black 68%),linear-gradient(transparent,black 36%);mask-composite:intersect;z-index:-1}
 .horse{width:57%;height:100%;top:0;right:-3%;filter:drop-shadow(0 1px 9px #dc8aff96);animation:hover 5s ease-in-out infinite;z-index:-1}
@@ -104,12 +104,12 @@ main.lobby{width:min(100%,480px)}
 .modes .ui{width:24px;height:24px}
 .modes small{position:absolute;right:12px;top:15px;color:#cabddd;background:#ffffff0b;font-size:10px}
 h3{font-size:clamp(13px,3.8vw,16px);margin:14px 0 0;letter-spacing:-.25px}
-#practice{display:flex;width:100%;gap:16px;align-items:center;text-align:left;background:linear-gradient(120deg,#331b52ed,#201430ed);padding:16px}
-#practice:hover{border-color:#be8eff}
+#openings{display:flex;width:100%;gap:16px;align-items:center;text-align:left;background:linear-gradient(120deg,#331b52ed,#201430ed);padding:16px}
+#openings:hover{border-color:#be8eff}
 .mini{width:64px;height:64px;background:repeating-conic-gradient(#cdb4ef 0 25%,#8053ac 0 50%) 0 0/32px 32px;position:relative;border-radius:12px;box-shadow:0 4px 12px #10092080}
 .mini svg{inset:8%;width:84%;height:84%;transform:rotate(-9deg)}
 .details{flex:1;font-size:16px;font-weight:700}.details small{display:block;font-size:12px;margin:4px 0 10px}
-#meter{display:flex;gap:4px}#meter i{height:4px;border-radius:4px;background:#ffffff21;flex:1}#meter .done{background:#c47bff;box-shadow:0 0 8px #c46aff80}
+
 .arrow{border-radius:100%;padding:6px;width:33px;height:33px;background:linear-gradient(135deg,#b867ff,#722cdf);box-shadow:0 2px 14px #9c3dff52}
 nav{display:flex;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);background:#170f24f7;border-top:1px solid #dcb4ff28;border-radius:22px 22px 0 0;padding:0 6px env(safe-area-inset-bottom);z-index:20;box-shadow:0 -4px 26px #08021450}
 nav button{background:none;border:none;position:relative;display:grid;justify-items:center;gap:5px;padding:13px 0 12px;flex:1;font-size:11px;color:#c0b5cf}
@@ -118,8 +118,8 @@ nav button[aria-current]:before{content:'';position:absolute;top:0;width:38%;hei
 nav button[aria-current] svg{filter:drop-shadow(0 0 6px #b15bf580)}
 button:disabled{cursor:default;color:#90849f;transform:none}
 .tasks{fill:none}.tasks path{fill:currentColor;fill-rule:evenodd}
-@media(max-height:700px){.heading{margin:14px 0 8px}#home{margin-top:12px}.arena{padding:14px 18px;min-height:150px}.arena h1{font-size:30px;margin:9px 0 12px}.modes>div,#practice{padding:12px}h3{margin-top:9px}nav button{padding:10px 0}}
-@media(max-width:350px){.modes small{right:7px;padding:4px 6px}.modes>div{padding:10px}.mini{width:52px;height:52px;background-size:26px 26px}#practice{gap:9px}.details{font-size:14px}}
+@media(max-height:700px){.heading{margin:14px 0 8px}#home{margin-top:12px}.arena{padding:14px 18px;min-height:150px}.arena h1{font-size:30px;margin:9px 0 12px}.modes>div,#openings{padding:12px}h3{margin-top:9px}nav button{padding:10px 0}}
+@media(max-width:350px){.modes small{right:7px;padding:4px 6px}.modes>div{padding:10px}.mini{width:52px;height:52px;background-size:26px 26px}#openings{gap:9px}.details{font-size:14px}}
 @media(max-height:740px){
 main:not(.lobby){padding-top:8px;padding-bottom:calc(65px + env(safe-area-inset-bottom))}
 #training section{height:clamp(74px,13svh,96px)}
@@ -175,7 +175,7 @@ main,main:not(.lobby){padding-bottom:calc(105px + env(safe-area-inset-bottom))}
 .totals div+div b{background:#ffbb771f;color:#ffd299}
 .totals strong{grid-row:1;font-size:30px;color:white}
 #hub button{display:block;width:100%;margin:10px 0}
-#hub button[hidden],#meter,#list[hidden],#answer[hidden],#game[hidden],#hub[hidden]{display:none}
+#hub button[hidden],#list[hidden],#answer[hidden],#game[hidden],#hub[hidden]{display:none}
 #random .ui{vertical-align:middle;margin-right:10px}
 #info{font-size:13px;color:#c6b6d9;text-align:center;padding:0 12px}
 .gamebar{display:flex;align-items:center;justify-content:space-between;margin:16px 0}
@@ -193,8 +193,8 @@ main,main:not(.lobby){padding-bottom:calc(105px + env(safe-area-inset-bottom))}
 @media(max-height:680px){#hub .arena{min-height:125px;padding:12px}#hub .heading{margin-top:12px}.totals{margin:8px 0 12px}.totals div{padding:10px}.gamebar{margin:8px 0}#game #board{max-width:max(225px,calc(100svh - 311px - env(safe-area-inset-bottom)))}#game #status{margin:4px 0}#answer{padding:7px}nav button{padding:7px 0}}
 
 /* Education and lesson enquiries */
-.channel,.infoLine,#book,.links{display:flex;align-items:center;gap:8px}
-.channel,.links a{color:#ecdafe;text-decoration:none;background:#ffffff0b;border:1px solid #ffffff20;border-radius:12px;padding:9px 11px;font-size:14px;font-weight:600}
+.channel,.infoLine,#book{display:flex;align-items:center;gap:8px}
+.channel{color:#ecdafe;text-decoration:none;background:#ffffff0b;border:1px solid #ffffff20;border-radius:12px;padding:9px 11px;font-size:14px;font-weight:600}
 .channel svg{width:17px;height:17px}
 #home .arena{padding:21px 18px;min-height:0}
 #home .arena h1{font-size:clamp(29px,8.5vw,39px);margin:11px 0}
@@ -204,22 +204,23 @@ main,main:not(.lobby){padding-bottom:calc(105px + env(safe-area-inset-bottom))}
 #book{margin-top:16px;padding:11px 16px}
 #book svg{width:18px;height:18px}
 #home .heading,#study .heading{margin:20px 0 11px}
-#practice{padding:14px;gap:12px}
-#practice .mini{width:52px;height:52px;background-size:26px 26px}
+#openings{padding:14px;gap:12px}
+
 .go{font-size:13px;font-weight:600;color:#e3c3ff}
 #count{margin:5px 0 0}
 .shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.shortcuts button,.coach,.calendar,.notice,#courses button{background:linear-gradient(120deg,#302047ed,#1c132df5);border:1px solid #c69bff36;border-radius:18px;text-align:left;padding:15px}
+.shortcuts button,.calendar,.notice,#courses button{background:linear-gradient(120deg,#302047ed,#1c132df5);border:1px solid #c69bff36;border-radius:18px;text-align:left;padding:15px}
 .shortcuts svg{display:block;color:#ce99ff;margin-bottom:9px}
 .shortcuts button+button svg{color:#8ce3d6}
-.shortcuts small,summary small,#courses small{display:block;margin-top:4px;font-size:13px;font-weight:450;color:#cfc0e2}
-summary{display:flex;align-items:center;gap:11px;font-weight:650;cursor:pointer;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary:after{content:'+';color:#e1b8ff;margin-left:auto;font-size:20px}
-details[open] summary:after{content:'−'}
-.badge{flex:none;display:grid;place-items:center;background:linear-gradient(150deg,#b77cff,#491497);width:45px;height:45px;border-radius:50%;font-size:30px}
-.coach p,.notice,.note,#comment{font-size:14px;line-height:1.5;color:#dbd1e8}
-.links{flex-wrap:wrap}
+.shortcuts small,#courses small{display:block;margin-top:4px;font-size:13px;font-weight:450;color:#cfc0e2}
+
+
+
+
+
+
+.notice,.note,#comment{font-size:14px;line-height:1.5;color:#dbd1e8}
+
 #study,#booking,#lesson{margin-top:24px}
 #study h1,#booking h1{margin:6px 0 12px}
 #courses button{width:100%;margin-top:12px;display:flex;align-items:center;gap:16px}
@@ -237,7 +238,8 @@ details[open] summary:after{content:'−'}
 .infoLine{color:#dcacff;font-weight:600}
 .calendar{padding:12px}
 .month strong{text-transform:capitalize;font-size:17px}
-.month button{padding:1px;width:36px;font-size:23px}
+.month button{display:grid;place-items:center;padding:0;width:36px;height:36px}
+.month .ui{width:20px;height:20px;stroke-width:2.4}
 #dates,#hours{display:grid;gap:4px;grid-template-columns:repeat(7,1fr);text-align:center}
 #dates small{padding:10px 0 4px;color:#c1b2d8}
 #dates button,#hours button{background:#ffffff08;padding:8px 0;border-radius:10px;font-size:14px;border:1px solid transparent}
@@ -252,11 +254,11 @@ nav button{min-width:0;font-size:clamp(10px,2.95vw,12px);letter-spacing:-.15px}
 #home .arena{padding:14px}#home .arena h1{font-size:28px;margin:8px 0}
 #book{margin-top:10px;padding:9px 12px}
 #home .heading{margin:13px 0 8px}
-.shortcuts button,.coach,#practice{padding:11px}
+.shortcuts button,#openings{padding:11px}
 .shortcuts svg{margin-bottom:5px}
 #home .eyebrow{font-size:10px}
-#practice .mini{width:44px;height:44px;background-size:22px 22px}
-.shortcuts small,summary small{font-size:12px}
+
+.shortcuts small{font-size:12px}
 #study,#booking,#lesson{margin-top:15px}
 }
 @media(max-width:355px){.go{display:none}.channel{padding:9px}.channel svg{display:none}.shortcuts button{font-size:14px}.shortcuts small{font-size:11px}#hours button{font-size:13px}#dates button{font-size:13px}}
@@ -266,12 +268,12 @@ nav button{min-width:0;font-size:clamp(10px,2.95vw,12px);letter-spacing:-.15px}
 #home .shortcuts button{padding:12px 14px}
 #home .shortcuts svg{margin:0 8px 0 0;vertical-align:-5px}
 #home .shortcuts small{margin-top:7px}
-.coach{padding:12px}
-#practice{padding:12px}
-#home .coach p{margin:13px 0}
+
+#openings{padding:12px}
+
 #lesson h2{margin:9px 0}
 #lesson{margin-top:13px}
-#lesson footer button{padding:12px 0}
+#lesson footer button{display:grid;place-items:center;min-height:45px;padding:10px 0;line-height:1.3}
 #booking .heading{margin-top:17px}
 #booking .calendar{padding:10px}
 #booking #dates button{padding:6px 0}
@@ -283,17 +285,178 @@ nav{background:#170f24}
 #home .arena h1{margin:7px 0}
 #book{margin-top:11px}
 #home .heading{margin:12px 0 8px}
-#home .coach{padding:10px}
+
 #booking{margin-top:15px}
 #booking .note{margin:8px 0}
 #booking .heading{margin:12px 0 8px}
 }
 @media(max-width:365px){#home .shortcuts button{padding:12px 8px;font-size:14px}}
 
+#home .bookTile{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#b071fa,#6334bd);box-shadow:inset 0 1px 1px #ffffff57}
+.bookTile .ui{width:26px;height:26px}
+#openings>.ui{color:#dfbbff}
+#openings small{margin:3px 0 0}
+#home .shortcuts button{display:grid;align-content:start;gap:6px;line-height:1.2}
+#home .shortcuts .ui,#home .shortcuts small{margin:0}
+#homework{margin-top:20px}
+/* Raised course shortcut and independent homework tab */
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;padding-inline:3px}
+nav button{height:61px;padding:8px 0 0;grid-template-rows:21px auto;align-items:start;gap:4px;line-height:1.12}
+#homeworkTab span{font-size:clamp(10px,2.85vw,12px)}
+#studyTab{justify-self:center;align-content:center;width:min(94%,74px);height:70px;margin-top:-17px;padding:0;gap:3px;grid-template-rows:27px auto;border-radius:36px 36px 20px 20px;color:#fff;font-size:clamp(12px,3.4vw,14px);font-weight:700;background:linear-gradient(155deg,#b96bff,#7735de 68%,#5f29b1);border:1px solid #dcaaff88;box-shadow:0 0 0 4px #170f24,0 1px 18px #922cff60,inset 0 2px 3px #ffffff38,inset 0 -3px 4px #40118755}
+#studyTab .ui{width:27px;height:27px}
+#studyTab[aria-current]{border-color:#f6dcff;box-shadow:0 0 0 3px #321754,0 0 20px #bc67ff96,inset 0 2px 7px #fff5}
+#studyTab:before{display:none}
+main,main:not(.lobby){padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+#accountRole{margin-top:7px;width:fit-content;background:#b565ff24;border:1px solid #d5abff4d;color:#eed7ff;border-radius:10px;padding:3px 9px;font-size:12px;font-weight:600}
+/* Keep the board, its header and navigation in one column on desktop. */
+main:not(.lobby){width:min(100%,480px)}
+header:has(#list:not([hidden])){gap:7px;white-space:nowrap}
+#list:not([hidden]){display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 10px}
+#list:before{flex:none}
+header #audio{flex:none}
+#game .gamebar{margin:10px 0 13px;gap:6px}
+#game #score{text-align:right;max-width:49%;line-height:1.45;text-wrap:balance}
+#game #board{max-width:max(218px,calc(100svh - 358px - env(safe-area-inset-bottom)))}
+#game #status{min-height:32px;margin:6px 0}
+#game footer button{display:flex;align-items:center;justify-content:center;min-height:42px}
+#next:before{display:none}
+#answer{margin:2px auto 0}
+@media(max-width:455px){
+ header:has(#list:not([hidden])) .channel{font-size:0;gap:0;flex:none;padding:9px}
+ header:has(#list:not([hidden])) .channel svg{display:block;width:18px;height:18px}
+ header:has(#list:not([hidden])) strong{font-size:clamp(15px,4.35vw,19px)}
+}
+@media(max-width:385px){
+ header:has(#list:not([hidden])){gap:5px}
+ #list:not([hidden]){padding-inline:7px;font-size:12px}
+ #list:before{display:none}
+ #game #num{letter-spacing:.6px}
+ #game .gamebar h2{font-size:18px}
+ #game #score{font-size:11px}
+}
+@media(max-width:345px){
+ header:has(#list:not([hidden])) strong:before{display:none}
+ #game footer button{font-size:12px;padding-inline:0}
+}
+@media(max-height:680px){
+ #game .gamebar{margin:6px 0 10px}
+ #game #board{max-width:max(208px,calc(100svh - 328px - env(safe-area-inset-bottom)))}
+ #game #status{min-height:29px;margin:4px 0}
+ #game footer button{min-height:39px;padding-block:8px}
+}
+#cloudState{background:none;color:#cbb6df;font-weight:500;font-size:12px;border:0;padding:9px 3px}
+#cloudState:before{content:'↻';margin-right:6px;color:#ce99ff}
+#player{overflow-anchor:none}#directory{border:1px solid #c69bff36;border-radius:17px;background:#251937ed;margin-top:6px;scroll-margin-top:12px}
+#togglePeople{width:100%;display:flex;align-items:center;gap:10px;background:transparent;border:0}
+#togglePeople svg{color:#d39cff}
+#togglePeople:after{content:'+';color:#e1b8ff;margin-left:auto;font-size:20px}
+#togglePeople[aria-expanded=true]:after{content:'−'}
+#peopleBox{padding:0 12px 12px}
+#findUser{width:100%;font:inherit;background:#130c20;color:inherit;padding:10px 12px;border:1px solid #bc85fd52;border-radius:12px}
+.peopleHead,#paging:not([hidden]){display:flex;align-items:center;justify-content:space-between}
+.peopleHead,time{color:#cdbbdf;font-size:12px}
+.peopleHead{padding:14px 0 6px}
+#members{margin:0;padding:0}
+#members li{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #ffffff14}
+#members li>span{display:grid;place-items:center;flex:none;border-radius:50%;width:32px;height:32px;background:linear-gradient(135deg,#a15ae8,#56248f)}
+#members li>div{min-width:0;overflow-wrap:anywhere;flex:1}
+#peopleBox{max-height:min(480px,60svh);overflow:auto;overscroll-behavior:contain}#members b{color:#fff;font-size:14px}
+#members small{display:block;color:#ccbade;font-size:12px;margin-top:3px}
+#members time{white-space:nowrap;font-variant-numeric:tabular-nums}
+
+
+#welcome [hidden],#player [hidden],#salute[hidden]{display:none!important}
+#salute{font-size:clamp(20px,5.6vw,26px);font-weight:750;letter-spacing:-.7px;margin:12px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#home .arena{padding:15px 17px}
+#home .arena h1{font-size:clamp(24px,6.6vw,31px);margin:0 0 7px;letter-spacing:-.8px}
+#home .horse{width:49%;right:0}
+#home .price{font-size:14px}
+#home #book{margin:11px 0 0;padding:10px 15px}
+#hub h1{margin:8px 0 18px;letter-spacing:-.8px}
+.precision,details.options,.vacant{background:linear-gradient(125deg,#302046cc,#1c122cea);border:1px solid #dcbaff29;border-radius:18px;padding:16px}
+.precision{margin-bottom:20px;font-size:14px;color:#ded1ee}
+.precision strong{float:right;color:white}
+.precision div{margin-top:11px;height:7px;background:#ffffff16;border-radius:8px}
+#meter{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#8852fa,#e2a2ff);transition:width .45s}
+#hub .totals{margin-bottom:10px}
+#hub #continue{display:block}#hub #continue[hidden]{display:none}
+#accountRole{color:#d7deee;background:#c4cce212;border-color:currentColor}
+#accountRole[data-role=student]{color:#8ed5ff}
+#accountRole[data-role=coach]{color:#ffda8b}
+#accountRole[data-role=developer]{color:#dda9ff}
+#cloudState{display:block;margin-left:auto;padding:7px 0}
+#player .heading{margin:12px 0 10px}
+#player summary{cursor:pointer;color:#dbc3ff;font-size:14px;font-weight:600}
+#player details{margin:12px 0}
+#player details p{line-height:1.55;font-size:13px;color:#d4c8e7}
+#player button:is(#editChess,#unlink,#retryRating,#replay){margin:10px 4px 0 0;font-size:14px;padding:11px 13px}
+#ratings{color:#d4cae5;font-size:14px}
+.chessRow{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;color:white;text-decoration:none;overflow-wrap:anywhere;margin:16px 0}
+.chessRow span{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:14px;background:linear-gradient(140deg,#d295ff,#6d30b4);overflow:hidden;font-size:28px}
+.chessRow img{width:100%;height:100%;object-fit:cover}
+#ratings .chessRow{justify-content:flex-start;margin:8px 0 12px}
+#ratings .formats>div,#preview .formats>div{background:#ffffff09;border:1px solid #dbaaff29;font-size:13px}
+.vacant{text-align:center;margin-top:18px;padding:28px 18px;background:radial-gradient(ellipse at 50% 22%,#8941c952,transparent 58%),#211332de}
+.vacant h2{margin:15px 0 7px;font-size:22px}
+.vacant p,#welcome p{line-height:1.55;color:#d5c7e6;margin:0 auto 21px;max-width:31ch}
+.vacant .ui{width:78px;height:78px;stroke-width:1.1;stroke:#e1beff;fill:#a562ff35;filter:drop-shadow(0 5px 13px #b855ff)}
+#courses .vacant button{justify-content:center;background:linear-gradient(115deg,#ab60fa,#7134dc)}
+nav{background:#160e24e8;backdrop-filter:blur(19px);-webkit-backdrop-filter:blur(19px)}
+nav button[aria-current]:before{display:none}
+nav:before{content:'';position:absolute;top:0;left:var(--marker,10%);transform:translateX(-50%);width:7%;height:3px;border-radius:10px;background:#dc93ff;box-shadow:0 0 12px #c968ff;transition:left .28s ease}
+#studyTab:not([aria-current]){background:linear-gradient(150deg,#8b4ed6,#5124a1);border-color:#c38aff88}
+nav [aria-current] svg{animation:icon23 .32s ease}
+@keyframes icon23{50%{transform:translateY(-2px) scale(1.13)}}
+body:has(#welcome[open]){overflow:hidden}
+#welcome{width:min(92vw,400px);max-width:100%;max-height:92dvh;overflow:auto;overscroll-behavior:contain;color:white;text-align:center;padding:22px clamp(17px,5vw,25px) 14px;border:1px solid #dfb4ff44;border-radius:26px;background:radial-gradient(ellipse at 72% 5%,#50207788,transparent 55%),linear-gradient(140deg,#27143c,#150e23 80%);box-shadow:0 18px 70px #080310aa}
+#welcome::backdrop{background:#080511cf;backdrop-filter:blur(9px)}
+#welcome[open]{animation:arrive23 .32s ease-out}
+@keyframes arrive23{from{opacity:0;transform:translateY(12px)}}
+#steps{display:flex;align-items:center;gap:6px;color:#e2c9fb;font-size:12px;font-weight:600;margin-bottom:16px}
+#steps i{flex:1;background:#d28aff;border-radius:8px;height:4px;box-shadow:0 0 11px #c465ff96;transition:background .3s}
+#steps:not(.second) i+i{background:#ffffff21;box-shadow:none}
+#stepText{margin-left:7px}
+.cosmos{position:relative;isolation:isolate;height:clamp(116px,26svh,200px);background:radial-gradient(ellipse closest-side,#df92ffac,#8d22f346 68%,transparent)}
+.cosmos .horse{width:100%;right:0;position:absolute}
+.cosmos:before,.cosmos:after{content:'✦';position:absolute;left:14%;top:29%;font-size:20px;color:#f8e6ff;text-shadow:0 0 12px #ee9aff;animation:glint23 2s alternate infinite}
+.cosmos:after{top:60%;left:81%;animation-delay:-1s;font-size:14px}
+@keyframes glint23{to{opacity:.3;transform:translateY(6px) scale(.7)}}
+.brand23{font-size:11px;letter-spacing:2.4px;color:#d7a0ff}
+#welcome h2{font-size:clamp(22px,6vw,28px);margin:9px 0;letter-spacing:-.7px;overflow-wrap:anywhere}
+#welcome button,#handle{width:100%;min-height:46px;margin:5px 0;border-radius:14px}
+#handle{background:#10091d99;border:1px solid #b78adc77;padding:12px 15px;color:white;font:16px system-ui}
+#handle:focus{outline:2px solid #c37cff}
+#welcome #later23{background:none;color:#dac6ef;border:0;font-size:14px;margin:0}
+#notice23:not(:empty){margin:8px 0;color:#ffdcbd;font-size:14px}
+.prismPawn{display:block;position:static;width:154px;max-width:100%;height:94px;margin:-2px auto 1px;filter:none;overflow:visible}
+.prismPawn .facetPawn{filter:drop-shadow(0 1px 5px #be61ff98)}
+@media(prefers-reduced-motion:no-preference){
+ .prismPawn .facetPawn{animation:prismLift 4.5s ease-in-out infinite}
+ .prismPawn .pcFlash{animation:prismBlink 2.2s ease-in-out infinite alternate}
+}
+@keyframes prismLift{50%{transform:translateY(-3px)}}
+@keyframes prismBlink{to{opacity:.28}}
+@media(max-height:520px){#welcome #lookup p{margin-bottom:10px;font-size:14px}#welcome #lookup h2{margin-top:4px}#lookup .prismPawn{height:80px}}
+
+#preview{margin-bottom:16px}
+@media(prefers-reduced-motion:reduce){nav:before,nav button,nav svg,#meter,#welcome,#welcome *,#welcome *:before,#welcome *:after,#home .horse{animation:none!important;transition:none!important}}
+
+#directory{padding:8px 12px 12px}
+#directory:before{content:'Для разработчика';display:block;color:#d9a8ff;font-size:13px;font-weight:650;margin:6px 0}
+#player #replay{width:100%;margin-right:0}
+#hub .precision{line-height:21px}
+#hub .precision strong{font-size:16px}
+#home .shortcuts button{padding:12px}
+@media(max-height:600px){#home .arena{padding:12px 14px}#home #book{margin-top:7px}#salute{margin:8px 0}#home .shortcuts button{padding:10px 12px}}
+
+#soundSetting{font-size:14px;padding:11px 13px;margin-top:10px}
+#ratings,#directory,details.options{scroll-margin-bottom:110px}
+
 </style></head>
 <body><main><div id="sky" aria-hidden="true"></div>
-<header><strong>Diowed <em>Chess</em></strong><button id="audio"></button><button id="list">К задачам</button><a class="channel" href="https://t.me/diowed_chess" target="_blank" rel="noopener"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11 21 4 17 20 10 15 16 9 8 14Z"/></svg>Канал</a></header>
-<div id="home">
+<header><strong>Diowed <em>Chess</em></strong><button id="audio"></button><button id="list">К задачам</button><a class="channel" aria-label="Канал" title="Канал" href="https://t.me/diowed_chess" target="_blank" rel="noopener"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11 21 4 17 20 10 15 16 9 8 14Z"/></svg>Канал</a></header>
+<div id="home"><div id="salute" hidden></div>
 <div class="arena">
 <div class="floor"></div><svg class="horse" viewBox="0 0 140 140" aria-hidden="true">
 <defs>
@@ -308,89 +471,84 @@ nav{background:#170f24}
 <path fill="#f3c7ff" d="M42 43L53 38 47 45Z"/>
 <path d="M35 102H104L107 109H31Z M34 109H104L114 119V124H22V119Z M22 119H114"/>
 </g><path fill="#ffebff" d="M18 29l2 7 7 2-7 2-2 7-2-7-7-2 7-2zM118 36l1 5 5 1-5 1-1 5-1-5-5-1 5-1z"/></svg>
-<div class="eyebrow">ЯНДЕКС ТЕЛЕМОСТ</div>
-<h1>Занятия<br>с Ильёй</h1>
+
+<h1>Занятия<br>с Diowed</h1>
 <div class="price">60 минут <span>·</span> 500 ₽</div>
 <button id="book" class="primary"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5H20Q21 5 21 7V20H3V7Q3 5 4 5ZM3 10H21M8 3V7M16 3V7M7 14H9M12 14H14M7 17H9"/></svg>Записаться</button>
 </div>
 <div class="heading">Моё обучение</div>
-<button id="practice">
-<span class="mini"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16 L14 32 L12 38 Q11 41 14 41 H34 Q37 41 36 38 L34 32 L40 16 L30 25 L24 10 L18 25 Z M14 32 Q24 29 34 32 M13 36 Q24 33 35 36 M5 14 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 Z M21 8 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 Z M37 14 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 Z" fill="#fffaff" stroke="#1b0e2e" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
-<span class="details">Шахматные задачи<small id="count"></small><span id="meter"></span></span>
-<span class="go">К доске</span></button>
+<button id="openings">
+<span class="bookTile"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg></span><span class="details">Курсы<small>Разбор по ходам</small></span>
+<svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6L15 12L9 18"/></svg></button>
 <div class="shortcuts">
-<button id="openings"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>Дебюты<small>Разбор по ходам</small></button>
-<button id="statsLink"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19V14M12 19V9M19 19V4"/></svg>Прогресс<small id="quickStat">Мои результаты</small></button>
+<button id="homeworkLink"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5H5Q3 5 3 7V20Q3 22 5 22H19Q21 22 21 20V7Q21 5 19 5H16M8 3H16V7H8ZM8 14L11 17L16 11"/></svg><span>Домашние<br>задания</span><small>От тренера</small></button>
+<button id="practice"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8L8 12L12 5L16 12L20 8L17 17H7ZM7 21H17M3 5h.1M21 5h.1M12 2h.1"/></svg><span>Шахматные<br>задачи</span><small id="count"></small></button>
 </div>
-<div class="heading">Мой тренер</div>
-<details class="coach"><summary><span class="badge">♞</span><span>Илья Драбкин<small>Diowed · Более 10 лет в шахматах</small></span></summary>
-<p>Индивидуальные занятия в Яндекс Телемосте. Время встречи и оплату переводом на карту согласуйте с Ильёй в Telegram.</p>
-<div class="links"><a href="https://t.me/diowed">Написать</a><a href="https://ratings.fide.com/profile/34244697">FIDE</a><a href="https://www.chess.com/member/diowed_d">Chess.com</a></div>
-</details></div>
+</div>
 <div id="study" hidden>
-<div class="eyebrow">ОБУЧЕНИЕ</div><h1>Первые ходы</h1>
+<h1>Курсы</h1>
 <div id="courses"></div>
-<div class="heading">Домашние задания</div>
-<p class="notice">Здесь появятся задания от Ильи, когда будет подключён кабинет тренера.</p>
+</div>
+<div id="homework" hidden>
+<h1>Домашние задания</h1>
+<div class="vacant"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5H5Q3 5 3 7V20Q3 22 5 22H19Q21 22 21 20V7Q21 5 19 5H16M8 3H16V7H8ZM8 14L11 17L16 11"/></svg><h2>Пока нет заданий</h2><p>Здесь появятся задания от тренера. А пока можно потренировать тактику.</p><button class="primary" data-train>Перейти к задачам</button></div>
 </div>
 <div id="lesson" hidden>
-<button id="allCourses">Все дебюты</button><h2 id="lessonName"></h2>
+<button id="allCourses">Все курсы</button><h2 id="lessonName"></h2>
 <div id="diagram" role="img"></div>
 <div class="heading"><span id="notation"></span><small id="lessonStep"></small></div>
 <p id="comment" aria-live="polite"></p>
 <footer><button id="backStep">Назад</button><button id="forwardStep" class="primary">Далее</button></footer>
 </div>
 <div id="booking" hidden>
-<div class="eyebrow">ЯНДЕКС ТЕЛЕМОСТ</div><h1>Запись к Илье</h1>
+<h1>Запись на занятие</h1>
 <div class="infoLine"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3A9 9 0 1 1 11.99 3M12 7V12L16 14"/></svg>60 минут · 500 ₽ · UTC+4</div>
-<p class="note">Выберите желаемое время с 12:00 до 22:00. Свободные часы уточнит Илья.</p>
+<p class="note">Выберите желаемое время с 12:00 до 22:00. Тренер подтвердит время в Telegram.</p>
 <div class="calendar">
-<div class="month"><button id="prevMonth" aria-label="Предыдущий месяц">‹</button><strong id="monthName"></strong><button id="nextMonth" aria-label="Следующий месяц">›</button></div>
+<div class="month"><button id="prevMonth" aria-label="Предыдущий месяц"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><strong id="monthName"></strong><button id="nextMonth" aria-label="Следующий месяц"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
 <div id="dates"></div></div>
 <div class="heading">Начало занятия <small>UTC+4</small></div>
 <div id="hours"></div>
 <p id="selection" class="note" role="status"></p>
-<button class="primary" id="contact">Написать Илье</button>
+<button class="primary" id="contact">Написать тренеру</button>
 <p class="footnote">В Telegram откроется черновик. Отправьте его и дождитесь подтверждения тренера.</p>
 </div>
 <div id="player" hidden>
 <div class="identity">
 <div id="portrait"><span id="initials">♞</span><img hidden id="face" alt="" referrerpolicy="no-referrer"></div>
-<div class="bio"><small>МОЙ ПРОФИЛЬ</small><h2 id="nick" dir="auto">Гость</h2><span id="realname" dir="auto"></span></div>
+<div class="bio"><small>МОЙ ПРОФИЛЬ</small><h2 id="nick" dir="auto">Гость</h2><span id="realname" dir="auto"></span><div id="accountRole" role="status" hidden></div></div>
 </div>
+<button id="cloudState" hidden aria-label="Обновить прогресс" title="Обновить прогресс"></button>
+
 <div class="heading">Мои тренировки</div>
 <div class="workout">
 <div class="summary"><div id="dial"><strong id="percent"></strong></div><div><h3>Шахматные задачи</h3><small id="solved"></small></div></div>
 <div class="metrics"><div><strong id="moves"></strong>Попыток</div><div><strong id="accuracy"></strong>Точность</div><div><strong id="streak"></strong>Дней подряд</div></div>
 <button class="primary" id="resume"></button>
 </div>
-<p class="footnote">Прогресс хранится на этом устройстве. Попытки — ваши ходы в задачах. Точность показывает долю верных ходов.</p>
-<div class="heading">Chess.com <small>Скоро</small></div>
-<div class="formats">
+<details><summary>Как считаются результаты?</summary><p class="footnote">Попытки — ваши ходы в задачах. Точность показывает долю верных ходов.</p><p>В круге показана доля решённых задач. Серия растёт за каждый день с хотя бы одной попыткой.</p></details>
+<div class="heading">Chess.com</div><div id="ratings"></div>
+<button id="editChess" hidden>Подключить Chess.com</button><button id="retryRating" hidden>Обновить</button>
+<template id="ratingTemplate"><div class="formats">
 <div><svg class="ui" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M12 8v5l3 2M10 1h4M12 1v3"/></svg>Рапид<strong>—</strong><small>Нет данных</small></div>
 <div><svg class="ui" viewBox="0 0 24 24"><path d="M14 2 4 14H11L10 22 20 10H13Z"/></svg>Блиц<strong>—</strong><small>Нет данных</small></div>
 <div><svg class="ui" viewBox="0 0 24 24"><path d="M7 12l6-6q3-3 8-3 0 5-3 8l-6 6zM4 15l-2 2m5 1-4 4m7-1-1 1M11 8l5 5"/></svg>Пуля<strong>—</strong><small>Нет данных</small></div>
-</div>
-<p class="footnote">Подключение профиля Chess.com появится в одном из следующих обновлений.</p>
+</div></template>
+<details class="options"><summary>Настройки</summary><p>Рейтинги берутся из публичного профиля Chess.com по нику. Diowed Chess не связан с Chess.com.</p><button id="unlink" hidden>Отключить Chess.com</button><button id="soundSetting"></button></details>
+<div id="directory" hidden>
+<button id="togglePeople" aria-expanded="false" aria-controls="peopleBox"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 5a3 3 0 0 1 0 6M18 14q4 1 4 6"/></svg>Пользователи</button>
+<div id="peopleBox" hidden>
+<input id="findUser" type="search" placeholder="Имя или @ник" aria-label="Поиск пользователей" maxlength="64" autocomplete="off">
+<div class="peopleHead"><span id="memberCount" role="status"></span><span>Регистрация</span></div>
+<ul id="members"></ul>
+<div id="paging" hidden><button id="earlier">Назад</button><button id="later">Далее</button></div></div><button id="replay">Повторить приветствие</button></div>
 </div><div id="training" hidden>
 <div id="hub">
-<div class="arena"><svg class="horse" viewBox="0 0 140 140" aria-hidden="true">
-<defs>
-<linearGradient id="stone" x2="1" y2=".6"><stop stop-color="#f8ccff"/><stop offset=".18" stop-color="#9550d6"/><stop offset=".39" stop-color="#311953"/><stop offset=".72" stop-color="#140823"/><stop offset=".95" stop-color="#552086"/><stop offset="1" stop-color="#ecaaff"/></linearGradient>
-<linearGradient id="rim"><stop stop-color="#ffe2ff"/><stop offset=".55" stop-color="#8341bc"/><stop offset="1" stop-color="#ec87ff"/></linearGradient>
-</defs>
-<g fill="none" stroke="#dc96ff"><circle cx="71" cy="73" r="52" opacity=".36"/><circle cx="71" cy="73" r="57" opacity=".2" stroke-dasharray="2 5"/>
-<ellipse cx="70" cy="76" rx="72" ry="19" transform="rotate(-34 70 76)" opacity=".55"/></g>
-<g fill="url(#stone)" stroke="url(#rim)" stroke-width="1.5" stroke-linejoin="round" transform="rotate(10 70 72)">
-<path d="M37 103Q39 91 56 77L66 59 52 69 36 70 27 79 16 73 18 63 39 34 50 28 51 9 63 21 73 11 72 23Q106 33 115 79L107 74 111 92 103 87 101 103Z"/>
-<path d="M68 26Q103 45 97 102L86 102Q96 51 68 26M40 99Q74 73 70 48Q82 79 40 99M17 66L30 71 27 77 17 73Z"/>
-<path fill="#f3c7ff" d="M42 43L53 38 47 45Z"/>
-<path d="M35 102H104L107 109H31Z M34 109H104L114 119V124H22V119Z M22 119H114"/>
-</g><path fill="#ffebff" d="M18 29l2 7 7 2-7 2-2 7-2-7-7-2 7-2zM118 36l1 5 5 1-5 1-1 5-1-5-5-1 5-1z"/></svg><div class="floor"></div><div class="eyebrow">✦ LICHESS</div><h1>Шахматные<br>задачи</h1><small>Позиции из партий</small></div>
-<div class="heading">Мои результаты</div>
+<h1>Шахматные задачи</h1>
 <div class="totals"><div><b>✓</b><strong id="wins">0</strong>Решено</div><div><b>↻</b><strong id="misses">0</strong>Не решено</div></div>
+<div class="precision">Точность ходов<strong id="rate23"></strong><div><i id="meter"></i></div></div><button id="continue" class="primary" hidden>Продолжить задачу →</button>
 <button id="random" class="primary"><svg viewBox="0 0 24 24" class="ui"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q3 0 5-4m4-5q2-3 4-3h3m-3-3 3 3-3 3"/></svg>Случайная задача</button>
-<button id="continue" hidden>Продолжить задачу</button>
+
 <button id="review" hidden>Вернуться к нерешённым</button>
 <p id="info" role="status"></p></div>
 <div id="game" hidden>
@@ -401,10 +559,78 @@ nav{background:#170f24}
 <dialog id="promotion"><h3>Выберите фигуру</h3><div></div><button id="cancel">Отмена</button></dialog>
 </div></div><nav aria-label="Разделы"><button id="homeTab" aria-current="page"><svg class="ui home" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3 21 10V20H15V14H9V20H3Z"/></svg>Главная</button>
 <button id="puzzleTab"><svg class="ui tasks" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3H21V21H3ZM3 12H21M12 3V21M3 3H12V12H3ZM12 12H21V21H12Z"/></svg>Задачи</button>
-<button id="studyTab"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>Обучение</button>
-<button id="bookingTab"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5H20Q21 5 21 7V20H3V7Q3 5 4 5ZM3 10H21M8 3V7M16 3V7M7 14H9M12 14H14M7 17H9"/></svg>Запись</button>
+<button id="studyTab"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M1.5 9 12 4l10.5 5L12 14Z M5 11v6q7 5 14 0v-6 M22 9v7"/></svg>Курсы</button>
+<button id="homeworkTab" aria-label="Домашние задания"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg><span>Домашние<br>задания</span></button>
 <button id="profileTab"><svg class="ui profile" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7ZM4 21V19A8 6 0 0 1 20 19V21Z"/></svg>Профиль</button>
-<span id="build">Pre-Release v0.1.7</span></nav></main>
+<span id="build">Pre-Release v0.2.4</span></nav></main><dialog id="welcome" aria-label="Знакомство с Diowed Chess">
+<div id="steps"><i></i><i></i><span id="stepText"></span></div>
+<div id="intro">
+<div class="cosmos"><svg class="horse" viewBox="0 0 140 140" aria-hidden="true">
+<defs>
+<linearGradient id="introStone" x2="1" y2=".6"><stop stop-color="#f8ccff"/><stop offset=".18" stop-color="#9550d6"/><stop offset=".39" stop-color="#311953"/><stop offset=".72" stop-color="#140823"/><stop offset=".95" stop-color="#552086"/><stop offset="1" stop-color="#ecaaff"/></linearGradient>
+<linearGradient id="introRim"><stop stop-color="#ffe2ff"/><stop offset=".55" stop-color="#8341bc"/><stop offset="1" stop-color="#ec87ff"/></linearGradient>
+</defs>
+<g fill="none" stroke="#dc96ff"><circle cx="71" cy="73" r="52" opacity=".36"/><circle cx="71" cy="73" r="57" opacity=".2" stroke-dasharray="2 5"/>
+<ellipse cx="70" cy="76" rx="72" ry="19" transform="rotate(-34 70 76)" opacity=".55"/></g>
+<g fill="url(#introStone)" stroke="url(#introRim)" stroke-width="1.5" stroke-linejoin="round" transform="rotate(10 70 72)">
+<path d="M37 103Q39 91 56 77L66 59 52 69 36 70 27 79 16 73 18 63 39 34 50 28 51 9 63 21 73 11 72 23Q106 33 115 79L107 74 111 92 103 87 101 103Z"/>
+<path d="M68 26Q103 45 97 102L86 102Q96 51 68 26M40 99Q74 73 70 48Q82 79 40 99M17 66L30 71 27 77 17 73Z"/>
+<path fill="#f3c7ff" d="M42 43L53 38 47 45Z"/>
+<path d="M35 102H104L107 109H31Z M34 109H104L114 119V124H22V119Z M22 119H114"/>
+</g><path fill="#ffebff" d="M18 29l2 7 7 2-7 2-2 7-2-7-7-2 7-2zM118 36l1 5 5 1-5 1-1 5-1-5-5-1 5-1z"/></svg></div>
+<b class="brand23">DIOWED CHESS</b>
+<h2 id="hello"></h2>
+<p>Решай шахматные задачи, проходи курсы и получай задания от своего тренера.</p>
+<button id="goLink" class="primary">Далее →</button>
+</div>
+<form id="lookup" hidden>
+<svg class="prismPawn" viewBox="0 0 154 94" aria-hidden="true">
+<defs>
+ <radialGradient id="pcHalo"><stop stop-color="#f8a6ff" stop-opacity=".85"/><stop offset=".5" stop-color="#ab48ff" stop-opacity=".4"/><stop offset="1" stop-color="#8f24ff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="pcStone"><stop stop-color="#6822b1"/><stop offset=".13" stop-color="#f5caff"/><stop offset=".3" stop-color="#ac60fc"/><stop offset=".55" stop-color="#6123c1"/><stop offset=".83" stop-color="#311060"/><stop offset="1" stop-color="#ef81ff"/></linearGradient>
+ <linearGradient id="pcRim" x2=".8" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#cb82ff"/><stop offset=".68" stop-color="#8041d6"/><stop offset="1" stop-color="#ffacfa"/></linearGradient>
+ <radialGradient id="pcOrb" cx=".28" cy=".2" r=".83"><stop stop-color="white"/><stop offset=".22" stop-color="#e4aaff"/><stop offset=".54" stop-color="#9650fc"/><stop offset=".86" stop-color="#3b117d"/><stop offset="1" stop-color="#bf58f8"/></radialGradient>
+ <path id="pcStar" d="M0-8Q.9-.9 6 0Q.9.9 0 8Q-.9.9-6 0Q-.9-.9 0-8" fill="#ffefff"/>
+</defs>
+<ellipse cx="77" cy="48" rx="76" ry="46" fill="url(#pcHalo)"/>
+<ellipse cx="77" cy="80" rx="46" ry="9" fill="url(#pcHalo)"/>
+<g transform="rotate(-23 77 45)" stroke="url(#pcRim)" fill="none">
+ <ellipse cx="77" cy="45" rx="58" ry="17" opacity=".65"/>
+ <ellipse cx="77" cy="45" rx="50" ry="14" opacity=".36" stroke-dasharray="2 5"/>
+</g>
+<g class="facetPawn">
+<g fill="url(#pcStone)" stroke="url(#pcRim)" stroke-width="1.25" stroke-linejoin="round">
+ <path d="M54 71L59 65H95L100 71V77Q77 84 54 77Z"/>
+ <path d="M59 65Q77 61 95 65L100 71Q77 77 54 71Z" fill="#cd85ff"/>
+ <path d="M59 65V62L65 56L70 40H84L89 56L95 62V65Q77 70 59 65Z"/>
+ <path d="M63 37L67 33H87L91 37L89 41Q77 44 65 41Z"/>
+ <path d="M63 37L67 33H87L91 37Q77 40 63 37Z" fill="#e1aaff"/>
+ <circle cx="77" cy="22.5" r="13.8" fill="url(#pcOrb)"/>
+</g>
+<path d="M64 19L72 10L78 15L70 24ZM69 43L74 44L66 59L62 61ZM55 71L60 66L69 68L64 72Z" fill="#fff" opacity=".69"/>
+<path d="M78 15L87 14L90 24L81 30ZM74 44L82 43L78 63L66 59ZM87 56L94 62L78 63Z" fill="#de91ff" opacity=".37"/>
+<path d="M70 24L78 15L81 30L72 34ZM82 43L87 56L78 63L87 66L92 62Z" fill="#45119a" opacity=".48"/>
+<path d="M59 62Q77 67 95 62M54 71Q77 77 100 71" stroke="#fff1ff" stroke-width="1.1" fill="none"/>
+<use href="#pcStar" transform="translate(67 14) scale(.8)"/>
+</g>
+<path d="M24 68Q30 79 82 59T130 22" fill="none" stroke="url(#pcRim)" stroke-width="1.1"/>
+<use href="#pcStar" class="pcFlash" x="112" y="46"/><use href="#pcStar" x="38" y="34"/>
+<use href="#pcStar" transform="translate(117 13) scale(.52)"/>
+<g fill="#f3c6ff"><circle cx="34" cy="54" r="1.6"/><circle cx="103" cy="19" r="1.4"/><circle cx="50" cy="23" r=".9"/><circle cx="127" cy="58" r="1.2"/></g>
+</svg>
+<h2>Профиль Chess.com</h2>
+<p>Введи ник, чтобы видеть свои рейтинги в профиле. Пароль не нужен.</p>
+<input id="handle" aria-label="Ник на Chess.com" placeholder="Ник на Chess.com" maxlength="50" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+<button class="primary" id="searchChess">Найти профиль</button></form>
+<div id="verify" hidden>
+<h2>Это твой профиль?</h2><div id="preview"></div>
+<button id="acceptChess" class="primary">Да, подключить</button>
+<button id="changeChess">Изменить ник</button></div>
+<div id="unlinkPrompt" hidden><h2>Отключить Chess.com?</h2><p>Рейтинги исчезнут из профиля. Прогресс в задачах сохранится.</p><button id="unlinkYes">Отключить</button></div>
+<div id="notice23" role="status"></div>
+<button id="later23">Пропустить</button>
+</dialog>
+
 <script>/*
 Copyright (c) 2025, Jeff Hlywa (jhlywa@gmail.com)
 All rights reserved.
@@ -3825,6 +4051,8 @@ let audio,sound=true;
 try{sound=localStorage.diowedSound!=='off'}catch{}
 function audioUI(){
  icon('audio',sound?'on':'off');
+ $('soundSetting').textContent=sound?'Выключить звук':'Включить звук';
+ $('soundSetting').onclick=()=>$('audio').click();
  $('audio').setAttribute('aria-label',sound?'Выключить звук':'Включить звук')
 }
 audioUI();
@@ -3870,18 +4098,286 @@ function travel(a,b,show,d){
 
 let done=new Set(),pending=new Map(),active=null,selected='',finished=false,busy=false,model,side,step=0,last='',loading=false,sequence=0,mode='play',cooldown=0;
 let stats,storageKey;
-function dayNumber(){
- const d=new Date();
- return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)
+const apiUrl='https://fvwrrzhdzvxwgtsurssy.supabase.co/functions/v1/telegram-profile';
+const roleNames={user:'Пользователь',student:'Ученик',coach:'Тренер',developer:'Разработчик'};
+let cloud,peopleRequest=0;
+function dayNumber(){return Math.floor((Date.now()+14400000)/86400000)}
+function syncLabel(message){$('cloudState').textContent=message}
+function persist(){
+ try{
+  localStorage.setItem(storageKey,JSON.stringify({...stats,pending:[...pending],active,solved:[...done],local:cloud.local}));
+  cloud.cached=true
+ }catch{cloud.cached=false}
 }
 function saveStats(){
- try{localStorage.setItem(storageKey,JSON.stringify({...stats,pending:[...pending],active,solved:[...done]}))}catch{}
+ const c=cloud,l=c.local;
+ l.rev++;l.dirty=true;l.stamp=Math.max(Date.now(),l.stamp+1);
+ persist();
+ if(c.data){
+  syncLabel('Сохраняем…');
+  clearTimeout(c.timer);c.timer=setTimeout(()=>syncProgress(c),120)
+ }
 }
+async function request(c,params){
+ const body=JSON.stringify({...params,data:c.data});
+ const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),15000);
+ try{
+  const res=await fetch(apiUrl,{method:'POST',body,credentials:'omit',cache:'no-store',redirect:'error',
+   signal:ctrl.signal,keepalive:body.length<30000,referrerPolicy:'no-referrer'});
+  if(!res.ok)throw Object.assign(Error(),{status:res.status});
+  return await res.json()
+ }finally{clearTimeout(timeout)}
+}
+function applyCloud(c,s){
+ const l=c.local;
+ const entries=Object.values(s.devices);
+ const own=s.devices[l.device];
+ if(own&&own.rev>=l.rev){
+  l.rev=own.rev;l.moves=own.moves;l.correct=own.correct
+ }
+ const nextDone=new Set(Object.keys(s.solved));
+ const nextPending=new Map(Object.entries(s.pending).filter(([id])=>!nextDone.has(id)));
+ const dates=new Set(Object.keys(s.dates).map(Number));
+ let last=0,days=0;
+ for(const d of dates)if(d>last)last=d;
+ while(dates.has(last-days))days++;
+ stats={moves:entries.reduce((n,x)=>n+x.moves,0),correct:entries.reduce((n,x)=>n+x.correct,0),days,last};
+ done=nextDone;pending=nextPending;
+ l.stamp=s.stamp;
+ // Do not replace a position under the player's finger during a live combination.
+ if($('game').hidden||finished||!active)active=s.active;
+ else if(!busy&&!drag&&(done.has(active.id)||s.active?.id!==active.id||s.active?.ply>active.ply)){
+  active=s.active;hub()
+ }
+ l.dirty=false;persist();updateStats();
+ syncLabel('Синхронизировано')
+}
+async function syncProgress(c=cloud){
+ if(!c||cloud!==c||!c.data||c.running||!c.ready)return;
+ const l=c.local,rev=l.rev;
+ c.running=true;
+ const patch=l.dirty?{device:l.device,rev,moves:l.moves,correct:l.correct,dates:l.dates,stamp:l.stamp,
+  active,solved:Object.fromEntries([...done].map(id=>[id,true])),pending:Object.fromEntries(pending)}:null;
+ try{
+  const {state}=await request(c,{op:'sync',patch});
+  if(c!==cloud||l.rev!==rev)return;
+  if(!state?.devices||!state.solved||!state.pending||!state.dates)throw Error();
+  applyCloud(c,state);
+  c.synced=Date.now()
+ }catch(err){
+  if(cloud===c)syncLabel(err.status===401?'Переоткройте Mini App для синхронизации':c.cached?'Нет связи · повторим синхронизацию':'Не удалось сохранить · повторить')
+ }finally{
+  c.running=false;
+  if(c===cloud&&l.rev!==rev)syncProgress(c)
+ }
+}
+async function identifyProfile(c){
+ if(c!==cloud||!c.data||c.checking)return;
+ c.checking=true;
+ try{
+  const profile=await request(c,{op:'login'});
+  if(c!==cloud||!Object.hasOwn(roleNames,profile.role))return;
+  $('accountRole').textContent=roleNames[profile.role];$('accountRole').hidden=false;
+  $('directory').hidden=profile.role!=='developer';
+  c.ready=true;profileReady(c,profile);await syncProgress(c)
+ }catch(err){
+  if(c===cloud)syncLabel(err.status===401?'Переоткройте Mini App для входа':'Нет связи · повторим синхронизацию')
+ }finally{c.checking=false}
+}
+function connectProgress(data,u){
+ const local=data.local||{device:crypto.randomUUID(),rev:1,dirty:true,moves:stats.moves,correct:stats.correct,dates:{},stamp:active?1:0};
+ if(!data.local)for(let i=0;i<Math.min(stats.days,36600)&&stats.last>i;i++)local.dates[stats.last-i]=true;
+ cloud={local,data:u?.id?window.Telegram?.WebApp?.initData:null};
+ $('accountRole').hidden=true;$('directory').hidden=true;$('members').replaceChildren();$('peopleBox').hidden=true;
+ $('cloudState').hidden=!cloud.data;
+ syncLabel('Синхронизация…');persist();
+ if(cloud.data)identifyProfile(cloud)
+}
+function refreshCloud(){
+ if(!cloud?.data)return;
+ if(cloud.ready)syncProgress();else identifyProfile(cloud)
+}
+$('cloudState').onclick=refreshCloud;
+window.addEventListener('online',refreshCloud);
+window.addEventListener('pagehide',()=>{if(cloud?.local.dirty)syncProgress()});
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden)refreshCloud();else if(cloud?.local.dirty)syncProgress()
+});
+setInterval(()=>{if(!document.hidden&&cloud?.data&&(cloud.local.dirty||!cloud.ready||!cloud.synced||Date.now()-cloud.synced>45000))refreshCloud()},20000);
+let searchTimer;
+async function loadPeople(offset=0){
+ const c=cloud,seq=++peopleRequest,needle=$('findUser').value.trim();
+ if($('directory').hidden||$('peopleBox').hidden)return;
+ $('memberCount').textContent='Загружаем…';$('members').replaceChildren();$('paging').hidden=true;
+ try{
+  const result=await request(c,{op:'people',needle,offset});
+  if(c!==cloud||seq!==peopleRequest||$('peopleBox').hidden)return;
+  $('memberCount').textContent=(needle?'Найдено: ':'Всего: ')+result.total;
+  for(const person of result.people){
+   const row=document.createElement('li'),icon=document.createElement('span'),info=document.createElement('div'),name=document.createElement('b'),sub=document.createElement('small'),date=document.createElement('time');
+   name.textContent=person.first_name||'Без имени';name.dir='auto';
+   icon.textContent=Array.from(name.textContent)[0].toUpperCase();
+   sub.textContent=(person.username?'@'+person.username+' · ':'')+roleNames[person.role];
+   date.textContent=new Date(person.created_at).toLocaleDateString('ru-RU',{timeZone:'Europe/Samara'});
+   info.append(name,sub);row.append(icon,info,date);$('members').append(row)
+  }
+  $('paging').hidden=result.total<=25;
+  if(document.activeElement!==$('findUser')&&$('directory').getBoundingClientRect().top<0)$('directory').scrollIntoView({block:'start'});
+  $('earlier').disabled=!offset;$('later').disabled=offset+25>=result.total;
+  $('earlier').onclick=()=>loadPeople(offset-25);$('later').onclick=()=>loadPeople(offset+25)
+ }catch(err){
+  if(c!==cloud||seq!==peopleRequest)return;
+  if(err.status===403){$('directory').hidden=true;return}
+  $('memberCount').textContent=err.status===401?'Переоткройте приложение для входа':'Не удалось загрузить список'
+ }
+}
+$('togglePeople').onclick=()=>{
+ const box=$('peopleBox');box.hidden=!box.hidden;
+ $('togglePeople').setAttribute('aria-expanded',String(!box.hidden));
+ if(!box.hidden){$('findUser').value='';loadPeople()}
+ else{$('members').replaceChildren();peopleRequest++}
+};
+$('findUser').oninput=()=>{clearTimeout(searchTimer);peopleRequest++;searchTimer=setTimeout(()=>loadPeople(),300)};
+
+// Public profile lookup. Only the selected nickname and completion are saved.
+const welcome=$('welcome');
+let candidate, editing=false, saving=false, searchId=0;
+function viewStep(id){
+ ++searchId;
+ for(const part of ['intro','lookup','verify','unlinkPrompt'])$(part).hidden=id!==part;
+ $('steps').hidden=editing;
+ $('steps').classList.toggle('second',id!=='intro');
+ $('stepText').textContent=id==='intro'?'1 из 2':'2 из 2';
+ $('later23').textContent=editing?'Отмена':'Пропустить';
+ $('notice23').textContent='';
+ $('searchChess').disabled=false;
+ $('searchChess').textContent='Найти профиль';
+ welcome.scrollTop=0;
+ if(welcome.open&&!reduced.matches)$(id).animate([{opacity:0,transform:'translateX(10px)'},{opacity:1,transform:'none'}],{duration:245})
+}
+function showWelcome(id='intro'){
+ if(welcome.open||!cloud.ready)return;
+ editing=id!=='intro';candidate=null;
+ $('handle').value=cloud.chess||'';
+ viewStep(id);welcome.showModal()
+}
+welcome.oncancel=e=>{if(saving)e.preventDefault()};
+welcome.onclose=()=>{++searchId};
+$('goLink').onclick=$('changeChess').onclick=()=>{viewStep('lookup');$('handle').focus()};
+$('later23').onclick=()=>editing?welcome.close():saveChoice('skip');
+$('acceptChess').onclick=()=>saveChoice('link');
+$('editChess').onclick=()=>showWelcome('lookup');
+$('unlink').onclick=()=>showWelcome('unlinkPrompt');
+$('unlinkYes').onclick=()=>saveChoice('unlink');
+$('replay').onclick=()=>showWelcome();
+async function chessData(nick){
+ try{
+  const result=await request(cloud,{op:'chess',nickname:nick});
+  if(result.nick&&Array.isArray(result.ratings))return result
+ }catch(err){
+  if(err.status===404)throw Object.assign(Error(),{missing:true});
+  if(err.status===401)throw err
+ }
+ const base='https://api.chess.com/pub/player/'+encodeURIComponent(nick.toLowerCase());
+ async function read(suffix){
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),9000);
+  try{
+   const r=await fetch(base+suffix,{credentials:'omit',referrerPolicy:'no-referrer',signal:ctrl.signal});
+   if(!r.ok)throw Object.assign(Error(),{missing:r.status===404&&!suffix});
+   return await r.json()
+  }finally{clearTimeout(timer)}
+ }
+ const info=await read('');
+ if(info.username?.toLowerCase()!==nick.toLowerCase())throw Error();
+ const ratings=await read('/stats');
+ return {nick:info.username,avatar:info.avatar,ratings:['rapid','blitz','bullet'].map(k=>ratings['chess_'+k]?.last?.rating)}
+}
+function drawChess(box,data){
+ const row=document.createElement('a');
+ row.className='chessRow';row.textContent=data.nick;
+ row.href='https://www.chess.com/member/'+encodeURIComponent(data.nick);row.target='_blank';row.rel='noopener noreferrer';
+ const icon=document.createElement('span');icon.textContent='♟';
+ if(data.avatar?.startsWith('https://images.chesscomfiles.com/')){
+  const img=new Image();img.alt='';img.referrerPolicy='no-referrer';img.onload=()=>icon.replaceChildren(img);img.src=data.avatar
+ }
+ row.prepend(icon);
+ const grid=$('ratingTemplate').content.firstElementChild.cloneNode(true);
+ grid.querySelectorAll('strong').forEach((el,i)=>{el.textContent=data.ratings[i]??'—';el.nextElementSibling.remove()});
+ box.replaceChildren(row,grid)
+}
+$('lookup').onsubmit=async e=>{
+ e.preventDefault();
+ const nick=$('handle').value.trim().replace(/^@/,'');
+ if(!/^[a-zA-Z0-9_-]{1,50}$/.test(nick)){$('notice23').textContent='Укажи только ник, без ссылки и пробелов.';return}
+ const id=++searchId;
+ $('searchChess').disabled=true;$('searchChess').textContent='Ищем…';$('notice23').textContent='';
+ try{
+  const result=await chessData(nick);
+  if(id!==searchId)return;
+  candidate=result;drawChess($('preview'),result);viewStep('verify');$('acceptChess').focus()
+ }catch(err){
+  if(id===searchId){
+   $('notice23').textContent=err.status===401?'Открой Mini App заново для поиска.':err.missing?'Профиль не найден. Проверь ник.':'Chess.com не отвечает. Попробуй позже.';
+   $('searchChess').disabled=false;$('searchChess').textContent='Найти профиль'
+  }
+ }
+};
+async function saveChoice(choice){
+ if(saving)return;
+ const c=cloud;saving=true;++searchId;
+ welcome.querySelectorAll('button').forEach(b=>b.disabled=true);
+ $('notice23').textContent='Сохраняем…';
+ try{
+  const result=await request(c,{op:'preferences',choice,nickname:choice==='link'?candidate.nick:null});
+  if(c!==cloud)return;
+  if(!result.welcomed)throw Error();
+  c.chess=result.chess;
+  if(choice!=='skip')c.card=choice==='link'?candidate:null;
+  renderChess();welcome.close()
+ }catch(err){
+  $('notice23').textContent=err.status===401?'Открой Mini App заново для сохранения.':'Не удалось сохранить. Попробуй ещё раз.';
+  $('later23').textContent='Закрыть без сохранения';editing=true;
+  $('searchChess').textContent='Найти профиль'
+ }finally{
+  saving=false;welcome.querySelectorAll('button').forEach(b=>b.disabled=false)
+ }
+}
+async function renderChess(){
+ const c=cloud,nick=c.chess,box=$('ratings');
+ $('editChess').hidden=!c.ready;$('unlink').hidden=!nick;
+ $('editChess').textContent=nick?'Сменить ник':'Подключить Chess.com';
+ $('retryRating').hidden=true;
+ if(!nick){box.textContent=c.ready?'Подключи профиль, чтобы видеть рейтинги в рапиде, блице и пуле.':c.data?'Загружаем профиль…':'Для подключения открой приложение в Telegram.';return}
+ if(c.card){drawChess(box,c.card);return}
+ box.textContent='Обновляем рейтинги…';
+ try{
+  const result=await chessData(nick);
+  if(c===cloud&&c.chess===nick){c.card=result;drawChess(box,result)}
+ }catch{
+  if(c===cloud&&c.chess===nick){box.textContent=nick+' · рейтинги временно недоступны';$('retryRating').hidden=false}
+ }
+}
+$('retryRating').onclick=()=>renderChess();
+function prepareWelcome(u){
+ welcome.close();
+ const greeting=u?.first_name?'Привет, '+u.first_name+'!':'Привет!';
+ $('hello').textContent=greeting;$('salute').textContent=greeting;
+ $('salute').hidden=!u?.first_name;
+ renderChess()
+}
+function profileReady(c,profile){
+ $('accountRole').dataset.role=profile.role;
+ c.chess=profile.chess;renderChess();
+ if(profile.welcomed===false)showWelcome()
+}
+
+
 function loadPlayer(){
  const u=window.Telegram?.WebApp?.initDataUnsafe?.user;
  const key='diowed.profile.v1.'+(u?.id||'guest');
  if(storageKey===key)return;
  storageKey=key;
+
  const name=[u?.first_name,u?.last_name].filter(Boolean).join(' ');
  $('nick').textContent=u?.username?'@'+u.username:name||'Гость';
  $('realname').textContent=u?.username?name:u?'Игрок Diowed Chess':'Откройте в Telegram';
@@ -3902,9 +4398,11 @@ function loadPlayer(){
  done=new Set((Array.isArray(data.solved)?data.solved:[]).filter(i=>(Number.isInteger(i)&&i>=0&&i<5)||typeof i==="string"));
  pending=new Map(data.pending||[]);active=data.active||null;
  stats={moves:data.moves||0,correct:data.correct||0,days:data.days||0,last:data.last||0};
- saveStats()
+ connectProgress(data,u);prepareWelcome(u)
 }
 function recordMove(ok){
+ cloud.local.moves++;if(ok)cloud.local.correct++;
+ cloud.local.dates[dayNumber()]=true;
  stats.moves++;
  if(ok)stats.correct++;
  const today=dayNumber();
@@ -4025,11 +4523,13 @@ const summary=()=>done.size+' решено · '+pending.size+' не решено
 function updateStats(){
  $('wins').textContent=done.size;
  $('misses').textContent=pending.size;
- $('count').textContent=summary();
- $('quickStat').textContent='Решено задач: '+done.size;
- $('meter').hidden=true;
+ $('count').textContent='Решено: '+done.size;
  $('score').textContent=summary();
  $('continue').hidden=!active;
+ $('random').classList.toggle('primary',!active);
+ const rate=stats.moves?Math.round(stats.correct*100/stats.moves):0;
+ $('rate23').textContent=stats.moves?rate+'%':'—';
+ $('meter').style.width=rate+'%';
  $('review').textContent=pending.size>1?'Вернуться к нерешённым · '+pending.size:'Вернуться к нерешённым';
  $('review').hidden=!pending.size;
  $('random').disabled=loading;
@@ -4067,7 +4567,7 @@ async function randomPuzzle(){
  if(loading)return;
  const generation=sequence;
  const report=t=>{if($('game').hidden)$('info').textContent=t;else say(t,'error')};
- if(Date.now()<cooldown)return report('Lichess просит подождать. Повторите через '+Math.ceil((cooldown-Date.now())/1000)+' с.');
+ if(Date.now()<cooldown)return report('Повторите через '+Math.ceil((cooldown-Date.now())/1000)+' с.');
  loading=true;updateStats();$('next').disabled=true;report('Загружаем позицию…');
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
  try{
@@ -4079,7 +4579,7 @@ async function randomPuzzle(){
   if(puzzle.id===active?.id||done.has(puzzle.id))return report('Эта позиция уже встречалась. Нажмите ещё раз.');
   begin(puzzle)
  }catch{
-  if(generation===sequence)report(cooldown>Date.now()?'Лимит Lichess. Повторите через минуту.':'Не удалось получить задачу Lichess. Попробуйте ещё раз.')
+  if(generation===sequence)report(cooldown>Date.now()?'Повторите через минуту.':'Не удалось получить задачу. Попробуйте ещё раз.')
  }finally{
   clearTimeout(timer);loading=false;updateStats();$('next').disabled=false;
   if(generation!==sequence&&$('info').textContent==='Загружаем позицию…')$('info').textContent=''
@@ -4093,7 +4593,7 @@ function begin(item){
  while(step<(item.ply||0)&&step<item.solution.length-1){last=item.solution[step++];makeMove(model,last)}
  finished=busy=false;selected='';mode='play';
  $('game').hidden=false;$('hub').hidden=true;$('list').hidden=$('training').hidden;
- $('num').textContent='LICHESS · #'+item.id;
+ $('num').textContent='ЗАДАЧА · #'+item.id;
  $('hint').textContent='Подсказка';$('answer').hidden=false;
  $('next').textContent='Пропустить';icon('hint','hint');
  say('Найдите лучший ход.');draw();updateStats();window.scrollTo(0,0)
@@ -4156,7 +4656,7 @@ function attemptMove(el,d,promotion){
  if(complete){
   finished=true;mode='won';done.add(puzzle.id);pending.delete(puzzle.id);active=null;saveStats();updateStats();
   say(model.isCheckmate()?'Мат! Задача решена.':'Верно! Задача решена.','success')
- }else{busy=true;say('Верно! Ход соперника…')}
+ }else{busy=true;active.ply=step+1;saveStats();say('Верно! Ход соперника…')}
  draw();travel(result.from,result.to,!complete,d);
  if(!complete){
   const id=sequence;
@@ -4194,31 +4694,34 @@ function draw(){
 }
 
 let currentPage='home';
-const tabs={home:'homeTab',training:'puzzleTab',study:'studyTab',lesson:'studyTab',booking:'bookingTab',player:'profileTab'};
+const tabs={home:'homeTab',training:'puzzleTab',study:'studyTab',homework:'homeworkTab',lesson:'studyTab',booking:'homeTab',player:'profileTab'};
 function openPage(page,animate=true){
  currentPage=page===true?'training':page===false?'home':page==='profile'?'player':page;
  drop(null,true);
  for(const id of Object.keys(tabs))$(id).hidden=id!==currentPage;
+ if(currentPage!=='player'&&!$('peopleBox').hidden){$('peopleBox').hidden=true;$('members').replaceChildren();$('togglePeople').setAttribute('aria-expanded','false');peopleRequest++}
  if(currentPage==='player')renderProfile();
+ if(['training','player'].includes(currentPage)&&cloud?.ready&&Date.now()-(cloud.synced||0)>2000)refreshCloud();
  if(currentPage==='booking')showCalendar();
  $('list').hidden=currentPage!=='training'||$('game').hidden;
  document.querySelector('main').classList.toggle('lobby',currentPage!=='training');
  document.querySelectorAll('nav [aria-current]').forEach(el=>el.removeAttribute('aria-current'));
  $(tabs[currentPage]).setAttribute('aria-current','page');
+ document.querySelector('nav').style.setProperty('--marker',(10+20*Array.from(document.querySelectorAll('nav button')).indexOf($(tabs[currentPage])))+'%');
  updateStats();
  window.scrollTo(0,0);
  if(animate&&!reduced.matches)$(currentPage).animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:195})
 }
 $('studyTab').onclick=$('openings').onclick=$('allCourses').onclick=()=>openPage('study');
-$('bookingTab').onclick=$('book').onclick=()=>openPage('booking');
-$('statsLink').onclick=()=>openPage('player');
+$('book').onclick=()=>openPage('booking');
+$('homeworkTab').onclick=$('homeworkLink').onclick=()=>openPage('homework');
 function telegram(url){
  const app=window.Telegram?.WebApp;
  if(app?.initData&&app.openTelegramLink)app.openTelegramLink(url);
  else location.href=url
 }
 document.querySelectorAll('a[href^="https://t.me/"]').forEach(a=>a.onclick=e=>{e.preventDefault();telegram(a.href)});
-document.querySelectorAll('.links a').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
+
 // Calendar dates are expressed in the coach's fixed UTC+4 offset.
 const HOUR=3600000,DAY=24*HOUR,nowCoach=()=>Date.now()+4*HOUR;
 const dateText=(ms,options)=>new Date(ms).toLocaleDateString('ru-RU',{...options,timeZone:'UTC'});
@@ -4260,14 +4763,16 @@ $('prevMonth').onclick=()=>changeMonth(-1);
 $('nextMonth').onclick=()=>changeMonth(1);
 $('contact').onclick=()=>{
  showCalendar();if(!chosenHour)return;
- const msg='Илья, здравствуйте! Можно записаться на занятие '+fullDate(chosenDate)+' с '+chosenHour+':00 до '+(chosenHour+1)+':00 (UTC+4)?';
+ const msg='Здравствуйте! Можно записаться на занятие '+fullDate(chosenDate)+' с '+chosenHour+':00 до '+(chosenHour+1)+':00 (UTC+4)?';
  telegram('https://t.me/diowed?text='+encodeURIComponent(msg))
 };
-const courses=[
- ['Итальянская партия','e4 e5 Nf3 Nc6 Bc4',['Занимаем центр и открываем дорогу слону f1.','Чёрные тоже берут под контроль центр.','Конь нападает на пешку e5.','Чёрные защищают пешку конём.','Слон смотрит на f7. В начале партии эту пешку защищает только король.']],
- ['Ферзевый гамбит','d4 d5 c4',['Пешка на d4 контролирует поле e5 и освобождает слона c1.','Чёрные ставят пешку в центр и контролируют e4.','Предлагаем пешку c4, чтобы отвлечь пешку d5 от центра.']],
- ['Защита Каро — Канн','e4 c6 d4 d5',['Белые занимают центр королевской пешкой.','Чёрные готовят ход d5. Пешка c6 будет защищать поле d5.','Белые создают сильный пешечный центр.','Чёрные атакуют пешку e4, оставляя открытой диагональ для слона c8.']]
-];
+const courses=[];
+if(!courses.length){
+ const note=document.createElement('p');
+ note.innerHTML='<div class="vacant"><svg class="ui" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg><h2>Пока нет курсов</h2><p>Здесь появятся уроки Diowed. Начни с короткой тренировки на доске.</p><button class="primary" data-train>Перейти к задачам</button></div>';
+ $('courses').append(note);
+ $('openings').querySelector('small').textContent='Пока курсов нет';
+}
 let courseIndex=0,lessonPly=0;
 function showLesson(){
  const [name,line,comments]=courses[courseIndex],moves=line.split(' ');
@@ -4278,7 +4783,7 @@ function showLesson(){
  $('notation').textContent=(Math.floor(lessonPly/2)+1)+(lessonPly%2?'... ':'. ')+played.san;
  $('comment').textContent=comments[lessonPly];
  $('backStep').disabled=lessonPly===0;
- $('forwardStep').textContent=lessonPly+1===moves.length?'К дебютам':'Далее';
+ $('forwardStep').textContent=lessonPly+1===moves.length?'К курсам':'Далее';
  const diagram=$('diagram');diagram.replaceChildren();diagram.setAttribute('aria-label','Позиция после '+moves.slice(0,lessonPly+1).join(' '));
  for(let j=0;j<64;j++){
   const x=j%8,y=j>>3,s='abcdefgh'[x]+(8-y),p=game.get(s),square=document.createElement('div');
@@ -4316,5 +4821,6 @@ function syncUser(){
 }
 window.addEventListener('load',syncUser);
 document.querySelector('script[src*="telegram.org"]').addEventListener('load',syncUser);
+document.querySelectorAll('[data-train]').forEach(b=>b.onclick=()=>{hub();openPage(true)});
 hub();openPage(false,false)
 </script></body></html>
